@@ -1,106 +1,112 @@
-# User Interface
+# The Interface
 
-Log4YM uses a **flexible, panel-based layout** powered by FlexLayout-React. Every panel (called a "plugin") can be dragged, resized, stacked as tabs, or removed to create your ideal operating environment.
+Log4YM uses a **drag-and-drop panel layout** — every panel can be moved, resized, stacked as tabs, or removed to create your ideal operating setup.
 
-## Panel System
+![Main Interface](images/main-interface.png)
 
-### Adding Panels
+---
 
-Click the **+** button on any tabset (group of tabs) to add a new panel. You'll see a list of all available plugins.
+## Working with Panels
 
-### Rearranging Panels
+### Adding a Panel
 
-- **Drag a tab** to move it to a different tabset or create a new split
-- **Drop between panels** to create horizontal or vertical splits
-- **Drop on a tabset** to add as a new tab
-- **Double-click a tab** to maximize/restore a panel
+Click the **+** button on any tab bar to add a new panel. A list of all available panels appears — just click one to add it.
 
-### Saving Layouts
+### Moving Panels Around
 
-Your panel layout is automatically saved to MongoDB and persists across sessions. You can save multiple named layouts and switch between them.
+- **Drag a tab** to reposition it — drop it on another tab bar to stack as a tab, or drop between panels to create a new split
+- **Resize** by dragging the borders between panels
+- **Maximize** a panel by clicking the expand icon in the top-right corner of any tab group
+- **Close** a panel by clicking the X on its tab
 
-## Available Panels (Plugins)
+### Saving Your Layout
 
-Log4YM comes with 18+ built-in panels:
+Your layout is automatically saved and restored when you reopen Log4YM. You can also save multiple named layouts and switch between them.
 
-### Core Logging
+---
 
-| Panel | Description |
+## Available Panels
+
+Log4YM comes with **18+ panels** you can add to your workspace:
+
+### Logging
+| Panel | What It Does |
 |-------|-------------|
-| **Log Entry** | QSO logging form with auto-population from radio, QRZ lookups, and cluster spots |
-| **Log History** | Scrollable QSO table with filtering by band, mode, and date |
+| **Log Entry** | The main logging form — enter callsigns, set band/mode, and log QSOs |
+| **Log History** | Browse and search your entire QSO log with filtering and statistics |
 
-### Maps & Visualization
-
-| Panel | Description |
+### Maps
+| Panel | What It Does |
 |-------|-------------|
-| **2D Map** | Interactive Leaflet map with station position, target markers, day/night overlay, and DX spots |
-| **3D Globe** | Three.js WebGL globe with great circle paths and rotator integration |
+| **2D Map** | Interactive satellite map showing your station, target location, DX spots, and day/night overlay |
+| **3D Globe** | A rotating 3D globe with great circle paths and compass rose |
 
 ### DX & Spotting
-
-| Panel | Description |
+| Panel | What It Does |
 |-------|-------------|
-| **DX Cluster** | Real-time DX spot feed with band/mode filtering and AG-Grid table |
+| **DX Cluster** | Live DX spot feed with band/mode filtering |
 | **DXpeditions** | Active and upcoming DXpedition tracker |
-| **POTA** | Parks on the Air active spot listings |
+| **POTA** | Parks on the Air active spots |
 
-### Equipment Control
-
-| Panel | Description |
+### Equipment
+| Panel | What It Does |
 |-------|-------------|
-| **Rig Control** | Radio discovery, connection, and monitoring (FlexRadio/TCI/Hamlib) |
-| **Rotator** | Rotator azimuth display and control with preset buttons |
-| **Antenna Genius** | 4O3A Antenna Genius device monitoring and antenna selection |
-| **PGXL Amplifier** | Expert PGXL amplifier meters, mode control, and status |
+| **Rig Control** | Connect and monitor your radio (FlexRadio, TCI, or Hamlib) |
+| **Rotator** | Antenna rotator display and control |
+| **Antenna Genius** | 4O3A antenna switch monitoring and control |
+| **PGXL Amplifier** | Expert PGXL amplifier meters and status |
 | **SmartUnlink** | FlexRadio multi-radio management |
 
 ### Information
-
-| Panel | Description |
+| Panel | What It Does |
 |-------|-------------|
-| **QRZ Profile** | Callsign details with photo, country flag, grid, bearing, and distance |
-| **Solar Panel** | Space weather indices (SFI, K-index, SSN) with color-coded alerts |
-| **Contests** | Upcoming and live contest listings |
-| **Analog Clock** | UTC/local time analog clock display |
-
-### Advanced
-
-| Panel | Description |
-|-------|-------------|
+| **QRZ Profile** | Station details, photo, flag, bearing, and distance for the focused callsign |
+| **Solar** | Space weather indices (SFI, K-index, SSN) |
+| **Contests** | Upcoming and currently active contests |
 | **AI Chat** | AI-powered talk points and conversation assistant |
+| **Analog Clock** | UTC/local analog clock display |
+
+---
 
 ## Header Bar
 
-The header bar is always visible at the top and displays:
+![Header Bar](images/header-bar.png)
 
-- **UTC Time** - Always in 24-hour format
-- **Local Time** - Clickable to toggle 12h/24h display
-- **Space Weather** - SFI, K-index, and SSN indices (updated every 15 minutes)
-- **Weather** (optional) - Local temperature and wind from Open-Meteo API
+The header bar runs along the top and always shows:
 
-The header size can be scaled from 0.75x to 1.5x in Settings.
+- **Your callsign** and version number
+- **UTC time** and date
+- **Local time** — click to toggle between 12-hour and 24-hour display
+- **Space weather** — SFI, K-index, and SSN (updated every 15 minutes, color-coded green/yellow/red)
+- **Local weather** (optional) — temperature and wind speed from Open-Meteo
+
+You can adjust the header size (0.75x to 1.5x) in **Settings > Header Bar**.
+
+---
 
 ## Status Bar
 
-The bottom status bar shows:
-- SignalR connection state (Connected / Reconnecting / Disconnected)
-- Current radio frequency and mode (when connected)
+The bottom bar shows:
+- Your **callsign** and **grid square**
+- **UTC time**
+- **Settings** button (gear icon)
+- **Connection status** — whether the app is connected to the backend server
+
+---
 
 ## Themes
 
-Log4YM supports three theme modes accessible from Settings > Appearance:
+Log4YM supports three themes in **Settings > Appearance**:
 
-- **Dark** (default) - Dark background with glass-morphism panels and amber accents
-- **Light** - Light background with clean panels and purple accents
-- **System** - Follows your OS dark/light mode preference
+- **Dark** (default) — Dark background with amber accents and a subtle CRT scanline effect
+- **Light** — Clean light background with purple accents
+- **System** — Follows your operating system's dark/light preference
 
-The dark theme includes a subtle CRT scanline effect for a retro ham radio aesthetic.
+---
 
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
 |----------|--------|
 | `Cmd/Ctrl + ,` | Open Settings |
-| Standard browser shortcuts | Cut, Copy, Paste, Undo, Redo |
 | `F11` | Toggle fullscreen |

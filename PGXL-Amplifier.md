@@ -2,63 +2,52 @@
 
 Log4YM provides monitoring and control for the **Expert Electronics PGXL** solid-state amplifier.
 
-## Overview
-
-The PGXL amplifier is a network-connected linear amplifier. Log4YM discovers it automatically on your network and provides real-time meter readings, operating mode control, and TCI radio pairing.
+---
 
 ## Setup
 
-Like the Antenna Genius, no special configuration is needed:
+Like the Antenna Genius, the PGXL is **automatically discovered** on your network. Just open the **PGXL Amplifier** panel and the device appears.
 
-1. Ensure the PGXL is on the same network as the Log4YM server
-2. Open the **PGXL Amplifier** panel
-3. The device will be discovered automatically
+---
 
-## PGXL Panel
+## What the Panel Shows
 
-### Meters Display
+### Live Meters
 
-The panel shows real-time meter readings:
+| Meter | What It Shows |
+|-------|--------------|
+| **Forward Power** | Output power (dBm / Watts) |
+| **Return Loss** | Reflected power (dB) |
+| **SWR** | Standing Wave Ratio |
+| **Drive Power** | Input from the radio |
+| **PA Current** | Power amplifier current draw |
+| **Temperature** | Amplifier temperature |
 
-| Meter | Description | Unit |
-|-------|-------------|------|
-| **Forward Power** | Output power | dBm / Watts |
-| **Return Loss** | Reflected power | dB |
-| **SWR** | Standing Wave Ratio | Ratio |
-| **Drive Power** | Input drive level | dBm |
-| **PA Current** | Power amplifier current draw | Amps |
-| **Temperature** | Amplifier temperature | Celsius |
+### Status
 
-### Status Indicators
+- **Operating / Standby** mode
+- **Transmitting** indicator
+- **Current band**
+- **Bias A / Bias B** settings
 
-| Indicator | Description |
-|-----------|-------------|
-| **Operating** | Whether the amplifier is in Operate mode |
-| **Transmitting** | Active TX state |
-| **Band** | Current operating band |
-| **Bias A / Bias B** | Bias settings for each PA module |
-
-### Controls
-
-- **Operate** - Switch to Operate mode (amplifier active)
-- **Standby** - Switch to Standby mode (amplifier bypassed)
-
-### Alert Indicators
+### Alerts
 
 The panel highlights warning conditions:
-- **High SWR** - SWR exceeds safe threshold
-- **Over Temperature** - Amplifier is too hot
-- **Over Current** - PA current exceeds limit
+- **High SWR** — Antenna mismatch
+- **Over Temperature** — Amplifier overheating
+- **Over Current** — PA current limit exceeded
+
+---
+
+## Controls
+
+- **Operate** — Switch the amplifier to active mode
+- **Standby** — Bypass the amplifier
+
+---
 
 ## TCI Radio Pairing
 
-If you're using a TCI-compatible radio (Expert Electronics SunSDR, MB1, etc.), you can pair the PGXL with a TCI radio instance:
+If you're using an Expert Electronics radio (SunSDR, MB1), you can pair the PGXL with a TCI radio instance for coordinated band tracking. The pairing is saved between sessions.
 
-- **Side A** - Link to TCI instance for coordinated operation
-- **Side B** - Link to a second TCI instance (if applicable)
-
-The pairing configuration persists between sessions. You can also disable the pairing from the panel.
-
-## FlexRadio Integration
-
-For stations using both FlexRadio and PGXL, you can disable the FlexRadio slice pairing to prevent conflicts with the TCI pairing.
+For stations using both FlexRadio and PGXL, you can disable FlexRadio slice pairing to prevent conflicts.

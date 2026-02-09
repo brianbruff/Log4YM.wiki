@@ -1,14 +1,20 @@
 # Building from Source
 
+> This page is for developers. For installing the desktop app, see [Getting Started](Getting-Started).
+
+---
+
 ## Prerequisites
 
 | Tool | Version | Purpose |
 |------|---------|---------|
-| **.NET SDK** | 10.0+ | Backend server |
-| **Node.js** | 20+ | Frontend build and Electron |
-| **npm** | 10+ | Package management |
-| **MongoDB** | 7+ | Database |
-| **Git** | Latest | Source control |
+| .NET SDK | 10.0+ | Backend server |
+| Node.js | 20+ | Frontend build and Electron |
+| npm | 10+ | Package management |
+| MongoDB | 7+ | Database |
+| Git | Latest | Source control |
+
+---
 
 ## Clone the Repository
 
@@ -16,6 +22,8 @@
 git clone https://github.com/brianbruff/Log4YM.git
 cd Log4YM
 ```
+
+---
 
 ## Development with Hot Reload (Recommended)
 
@@ -38,11 +46,9 @@ npm install
 npm run dev
 ```
 
-Frontend starts on `http://localhost:5173` with hot module replacement (HMR).
+Frontend starts on `http://localhost:5173` with hot module replacement.
 
-Vite automatically proxies:
-- `/api/*` -> `http://localhost:5050`
-- `/hubs/*` -> `http://localhost:5050` (including WebSocket upgrade)
+Vite automatically proxies `/api/*` and `/hubs/*` to the backend, including WebSocket upgrades.
 
 ### Terminal 3: Electron Desktop (Optional)
 
@@ -52,9 +58,9 @@ npm install
 npm run dev:vite
 ```
 
-This launches the Electron app pointing to the Vite dev server.
-
 > **Tip**: You can skip Terminal 3 and just use `http://localhost:5173` in your browser during development.
+
+---
 
 ## Docker Development
 
@@ -66,12 +72,14 @@ docker compose -f docker-compose.dev.yml up
 
 This starts Nginx (port 8080), backend, frontend, and MongoDB.
 
+---
+
 ## Running Tests
 
 ### Backend Tests
 
 ```bash
-# All unit tests
+# Unit tests
 dotnet test src/Log4YM.Server.Tests --filter "Category=Unit"
 
 # Integration tests
@@ -96,51 +104,37 @@ npm run test:coverage  # With coverage
 
 ### Test Categories
 
-| Category | When | Cost |
-|----------|------|------|
+| Category | When It Runs | Cost |
+|----------|-------------|------|
 | Unit | Always | Free |
 | Integration | Always | Free |
 | LiveAI | `AI_LIVE_TESTS=true` | ~$0.01/test |
 | RateLimited | `QRZ_LIVE_TESTS=true` | Free but rate-limited |
 
+---
+
 ## Building for Distribution
 
-### Step 1: Install Dependencies
+### Install Dependencies
 
 ```bash
-cd src/Log4YM.Desktop
-npm install
-
-cd ../Log4YM.Web
-npm install
+cd src/Log4YM.Desktop && npm install
+cd ../Log4YM.Web && npm install
 ```
 
-### Step 2: Build and Package
+### Build and Package
 
 ```bash
 cd src/Log4YM.Desktop
 
-# macOS (builds ARM64 DMG and ZIP)
-npm run package:mac
-
-# Windows x64 (NSIS installer)
-npm run package:win
-
-# Windows x86
-npm run package:win-x86
-
-# Linux (AppImage + DEB)
-npm run package:linux
-
-# All platforms
-npm run package:all
+npm run package:mac      # macOS (ARM64 DMG + ZIP)
+npm run package:win      # Windows x64 (NSIS installer)
+npm run package:win-x86  # Windows x86
+npm run package:linux    # Linux (AppImage + DEB)
+npm run package:all      # All platforms
 ```
 
-Each package script:
-1. Builds the React frontend (`npm run build` in Log4YM.Web)
-2. Publishes the .NET backend as self-contained
-3. Copies the frontend to the backend's wwwroot
-4. Packages everything with electron-builder
+Each package script: builds the React frontend, publishes the .NET backend as self-contained, copies the frontend to wwwroot, and packages everything with electron-builder.
 
 ### Build Output
 
@@ -154,60 +148,36 @@ Packages are created in `src/Log4YM.Desktop/dist/`:
 | Linux x64 | `Log4YM-{version}-linux-x64.AppImage` |
 | Linux x64 | `log4ym_{version}_amd64.deb` |
 
-## Project Structure
-
-```
-src/
-├── Log4YM.Server/           # .NET backend
-│   ├── Controllers/         # 12 REST API controllers
-│   ├── Hubs/                # SignalR hub (LogHub)
-│   ├── Services/            # 18+ business logic services
-│   └── Program.cs           # Startup and DI config
-├── Log4YM.Web/              # React frontend
-│   ├── src/plugins/         # 18+ panel components
-│   ├── src/store/           # Zustand state stores
-│   ├── src/hooks/           # SignalR hooks
-│   ├── src/api/             # API client + SignalR service
-│   └── src/components/      # Shared components
-├── Log4YM.Desktop/          # Electron app
-│   ├── main.js              # Main process (417 lines)
-│   ├── preload.js           # IPC security bridge
-│   └── updater.js           # GitHub release updater
-├── Log4YM.Contracts/        # Shared DTOs
-│   ├── Models/              # MongoDB document models
-│   └── Events/              # SignalR event records
-└── Log4YM.Server.Tests/     # Unit + integration tests
-```
+---
 
 ## CI/CD
 
 GitHub Actions workflows:
+- **Tests** — Run automatically on PRs targeting `main`
+- **Release** — Build and publish packages for all platforms
 
-- **Tests**: Run automatically on PRs targeting `main`
-- **Release**: Build and publish packages for all platforms
-
-### Required Secrets for CI
+### Required Secrets
 
 | Secret | Purpose |
 |--------|---------|
 | `AI_LIVE_TESTS` | Enable AI tests |
-| `OPENAI_API_KEY` | OpenAI API key for AI tests |
-| `ANTHROPIC_API_KEY` | Anthropic API key for AI tests |
+| `OPENAI_API_KEY` | OpenAI API key |
+| `ANTHROPIC_API_KEY` | Anthropic API key |
 | `QRZ_LIVE_TESTS` | Enable QRZ tests |
-| `QRZ_USERNAME` | QRZ credentials for tests |
-| `QRZ_PASSWORD` | QRZ credentials for tests |
-| `QRZ_API_KEY` | QRZ API key for tests |
+| `QRZ_USERNAME` / `QRZ_PASSWORD` / `QRZ_API_KEY` | QRZ credentials |
+
+---
 
 ## HTTPS for Remote Development
 
-If accessing the dev server remotely (e.g., from a tablet on the same network), WebGL requires a secure context:
+If accessing the dev server from another device on your network, WebGL requires a secure context:
 
 ```bash
 cd src/Log4YM.Web
 VITE_HTTPS=true npm run dev
 ```
 
-This enables the Vite basic-SSL plugin for local HTTPS.
+---
 
 ## Contributing
 

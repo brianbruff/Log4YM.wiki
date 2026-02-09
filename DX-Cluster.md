@@ -1,110 +1,74 @@
 # DX Cluster
 
-Log4YM connects to DX cluster nodes via TCP/Telnet to receive real-time DX spots from around the world.
+The DX Cluster panel gives you a live feed of DX spots from around the world. See what's being worked, click a spot to tune your radio and start logging.
 
-## Setting Up a DX Cluster Connection
+---
 
-### 1. Open Settings
+## Connecting to a Cluster
 
-Go to **Settings > DX Cluster** to manage your cluster connections.
+Open the DX Cluster panel and click the gear icon to set up a connection:
 
-### 2. Add a Connection
+1. Click **Add Cluster**
+2. Fill in the details:
 
-Click **Add Connection** and fill in:
+| Field | Example |
+|-------|---------|
+| **Name** | `VE7CC Europe` |
+| **Host** | `de.ve7cc.net` |
+| **Port** | `23` |
+| **Callsign** | Leave blank to use your station callsign |
 
-| Field | Description | Example |
-|-------|-------------|---------|
-| **Name** | Friendly name for this connection | `VE7CC Europe` |
-| **Host** | Cluster node hostname | `de.ve7cc.net` |
-| **Port** | Telnet port (usually 23) | `23` |
-| **Callsign** | Login callsign (defaults to station callsign) | `EI6LF` |
-| **Enabled** | Whether this connection is active | Yes |
-| **Auto Reconnect** | Automatically reconnect on disconnect | Yes |
+3. Toggle **Enabled** and optionally **Auto-reconnect**
+4. Click **Connect**
 
-### 3. Popular Cluster Nodes
+### Popular Cluster Nodes
 
-| Node | Host | Port | Region |
-|------|------|------|--------|
-| VE7CC (Europe) | `de.ve7cc.net` | 23 | Europe |
-| VE7CC (US) | `us.ve7cc.net` | 23 | North America |
-| DX Spider | `dxc.ve7cc.net` | 23 | Global |
-| AR-Cluster | `arcluster.reversebeacon.net` | 7000 | Global |
+| Name | Host | Port | Coverage |
+|------|------|------|----------|
+| VE7CC Europe | `de.ve7cc.net` | 23 | Europe |
+| VE7CC US | `us.ve7cc.net` | 23 | North America |
+| AR-Cluster | `arcluster.reversebeacon.net` | 7000 | Worldwide |
 
-### Multiple Connections
+You can connect to **up to 4 clusters** simultaneously. Spots from all connections are merged and duplicates are automatically removed.
 
-You can configure multiple cluster connections simultaneously. Each runs independently and spots are merged and deduplicated automatically (60-second window).
+---
 
-## DX Cluster Panel
+## Using Spots
 
-The DX Cluster panel shows a real-time feed of spots in an AG-Grid table:
-
-### Columns
-
-| Column | Description |
-|--------|-------------|
-| **Time** | Spot timestamp (UTC) with age indicator |
-| **DX Call** | Spotted station callsign |
-| **Frequency** | Frequency in kHz |
-| **Band** | Derived band (20m, 40m, etc.) |
-| **Mode** | Mode (SSB, CW, FT8, etc.) |
-| **Spotter** | Who posted the spot |
-| **Comment** | Spot comment text |
-| **Country** | DX station's DXCC country |
-| **Source** | Which cluster connection |
+The spot feed shows:
+- **Time** — When the spot was posted (with an age indicator)
+- **DX Call** — The spotted station
+- **Frequency / Band / Mode** — Where they're operating
+- **Spotter** — Who posted the spot
+- **Country** — The DX station's country (with flag)
 
 ### Filtering
 
-- **Band Filter** - Multi-select dropdown to show only specific bands (e.g., 20m + 40m)
-- **Mode Filter** - Filter by mode (CW, SSB, FT8, etc.)
-- Real-time filtering as spots arrive
+Use the **Band** and **Mode** dropdowns to show only the spots you care about. You can also type in the search box to find a specific callsign, country, or spotter.
 
-### Interacting with Spots
+### Clicking a Spot
 
-**Click on a spot** to:
-1. Focus on the DX callsign (triggers QRZ lookup)
-2. Auto-populate the Log Entry with callsign, frequency, and mode
-3. Show the station on the 2D Map and 3D Globe
-4. If a radio is connected and "Follow Radio" is enabled, tune to the spotted frequency
+When you click a spot, several things happen at once:
+- The **callsign** fills into the Log Entry
+- The **frequency and mode** are set
+- A **QRZ lookup** is triggered
+- Your **radio tunes** to the frequency (if connected)
+- The **maps** show the station's location
 
-## DX Cluster Map Overlay
+---
 
-Toggle the **DX Cluster overlay** on the 2D Map to see spots as markers on the map. Hover over markers to see spot details.
+## Map Overlay
 
-## Connection Status
+Click the map icon in the DX Cluster header to show spots as markers on the 2D Map. Hover over a marker to see spot details.
 
-The cluster connection status is shown in the panel header:
-- **Connected** - Receiving spots
-- **Connecting** - Establishing connection
-- **Disconnected** - Not connected
-- **Error** - Connection failed (check settings)
+---
 
-Use the reconnect button to manually reconnect if needed.
+## How Spots Are Processed
 
-## Spot Processing
+Behind the scenes, Log4YM enhances the raw spot data:
 
-Log4YM processes spots with several enhancements:
+- **Mode detection** — If the spot doesn't include a mode, Log4YM infers it from the frequency (e.g., 14.074 MHz = FT8)
+- **Country lookup** — Each callsign is resolved to a DXCC country
+- **Deduplication** — Identical spots from multiple cluster connections are merged automatically
 
-### Mode Detection
-
-Mode is determined by:
-1. **Comment analysis** - Looks for mode keywords (FT8, CW, SSB, RTTY, etc.) in spot comments
-2. **Frequency-based inference** - If no mode in comment, infers from the sub-band (e.g., 14.074 MHz = FT8)
-
-### Country Lookup
-
-Each spot's DX callsign is parsed to determine the DXCC country using a comprehensive prefix database (700+ entries).
-
-### Deduplication
-
-Spots from multiple cluster connections are deduplicated using a 60-second sliding window. The dedup key combines the DX callsign, rounded frequency, and minute timestamp.
-
-### Spot Filtering on Server
-
-The cluster connection sends these commands to the node:
-- `set/ve7cc` - Enable enhanced CC11 format with country/grid info
-- `set/noskimmer` - Disable automated skimmer spots
-- `set/noft8` - Disable FT8 digital spots (reduce noise)
-
-## Ephemeral Storage
-
-DX spots are stored in memory only (not in the database). The client keeps the most recent 200 spots for display. This prevents database bloat from high-volume spot feeds.
+Spots are kept in memory only (not saved to the database) to keep things fast and lightweight. The most recent 200 spots are displayed.

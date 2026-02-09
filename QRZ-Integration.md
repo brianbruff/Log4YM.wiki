@@ -1,112 +1,76 @@
 # QRZ Integration
 
-Log4YM integrates with QRZ.com for two purposes:
+Log4YM connects to QRZ.com for two things: **looking up callsigns** (to get operator details and photos) and **syncing your log** to QRZ Logbook.
 
-1. **Callsign Lookups** - Retrieve operator details, photos, and location data
-2. **QRZ Logbook Sync** - Upload and synchronize QSOs with your QRZ logbook
+---
 
-## Setup
+## Setting Up QRZ
 
-### QRZ XML Subscription (for Lookups)
+Go to **Settings > QRZ.com** to enter your credentials.
 
-Callsign lookups require a **QRZ XML Subscription** (paid service from QRZ.com).
+### For Callsign Lookups
 
-Go to **Settings > QRZ** and enter:
+You need a **QRZ XML Subscription** (a paid add-on from QRZ.com). Enter your QRZ username and password, then toggle lookups on. Log4YM detects your subscription status automatically.
 
-| Setting | Description |
-|---------|-------------|
-| **Username** | Your QRZ callsign |
-| **Password** | Your QRZ password |
-| **Enabled** | Toggle lookups on/off |
+> Your password is stored securely (obfuscated) in the database — never in plain text.
 
-Log4YM automatically detects whether you have an active XML subscription and caches this status.
-
-> **Security**: Your QRZ password is stored obfuscated in MongoDB (not in plain text).
-
-### QRZ Logbook API Key (for Sync)
+### For Logbook Sync
 
 To upload QSOs to your QRZ logbook, you need a **QRZ API Key**:
 
-1. Log in to QRZ.com
+1. Log in at QRZ.com
 2. Go to **My Logbook > Settings > QRZ Logbook API**
-3. Generate or copy your API key
-4. Paste it in **Settings > QRZ > API Key**
+3. Copy your API key
+4. Paste it into the API Key field in Log4YM settings
+
+---
 
 ## Callsign Lookups
 
-When you focus on a callsign (type in Log Entry, click a DX spot, etc.), Log4YM:
+Whenever you focus on a callsign — by typing it in Log Entry, clicking a DX spot, or clicking a row in Log History — Log4YM queries QRZ and shows the result in the **QRZ Profile** panel:
 
-1. Authenticates with QRZ XML API (session cached for 1 hour)
-2. Retrieves the full callsign record
-3. Broadcasts the result to all panels via SignalR
+- **Photo** of the operator
+- **Name**, **country** (with flag), and **grid square**
+- **Bearing** and **distance** from your station
+- **CQ Zone** and **ITU Zone**
+- Link to the full **QRZ.com profile**
 
-### QRZ Profile Panel
+The lookup results also populate the Log Entry fields (name, grid, country) and position the maps to show the station's location.
 
-The **QRZ Profile** panel displays:
-
-| Field | Description |
-|-------|-------------|
-| **Photo** | QRZ profile image |
-| **Callsign** | With country flag emoji |
-| **Name** | Operator name |
-| **Country** | DXCC country |
-| **Grid** | Maidenhead locator |
-| **DXCC** | DXCC entity number |
-| **CQ Zone** | CQ zone number |
-| **ITU Zone** | ITU zone number |
-| **State** | US state (if applicable) |
-| **Bearing** | Short path bearing from your station |
-| **Long Path** | Long path bearing (short path + 180 degrees) |
-| **Distance** | Great circle distance |
-| **QRZ Link** | Click to open the full QRZ.com profile |
-
-### Coordinate Handling
-
-Log4YM handles a QRZ quirk where some records return coordinates in microdegrees instead of decimal degrees. The system automatically detects and converts these.
-
-### Biography Caching
-
-QRZ biographies are fetched separately and cached for 24 hours to reduce API calls. They're used by the AI assistant for generating talk points.
+---
 
 ## QRZ Logbook Sync
 
-### Manual Upload
+### Uploading Individual QSOs
 
-Select specific QSOs from the Log History and click **Upload to QRZ** to manually push them.
+Select contacts in the Log History and click **Push to QRZ** to upload them.
 
 ### Batch Sync
 
-From **Settings > QRZ**, click **Sync to QRZ** to upload all unsynced or modified QSOs:
+From the Log History header, click **Push to QRZ** to sync all unsynced or modified contacts. A progress indicator shows the current status.
 
-- A progress bar shows the sync status with the current callsign
-- Parallel upload with configurable concurrency (default 5 simultaneous)
-- Duplicate QSOs on QRZ are handled gracefully (treated as REPLACE = success)
-- You can cancel an in-progress sync
+- You can **cancel** an in-progress sync at any time
+- **Duplicates** on QRZ are handled gracefully — they're treated as updates
 
-### Sync Status Tracking
+### Sync Status
 
-Each QSO tracks its QRZ sync state:
+Each QSO shows its sync state in the Log History:
 
 | Status | Meaning |
 |--------|---------|
-| **Not Synced** | QSO has not been uploaded to QRZ |
-| **Synced** | QSO is uploaded and matches QRZ |
-| **Modified** | QSO was edited locally after being synced |
+| **Not Synced** | Hasn't been uploaded yet |
+| **Synced** | Uploaded and matches QRZ |
+| **Modified** | Edited locally since the last sync |
 
-The sync process only uploads QSOs with status "Not Synced" or "Modified", making it efficient for incremental updates.
+Only "Not Synced" and "Modified" contacts are uploaded during a batch sync, so it's efficient even with a large log.
 
-### ADIF Format
-
-QSOs are converted to ADIF format for upload:
-- Frequency is converted from Hz to MHz
-- All standard ADIF fields are included
-- QRZ returns a Log ID which is stored for future reference
+---
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| "Session expired" errors | Log4YM auto-refreshes sessions; this should resolve automatically |
-| "No XML subscription" | Verify your QRZ subscription is active |
-| Sync failures | Check the API key is correct; verify QRZ.com is accessible |
-| Missing coordinates | Some QRZ records lack location data |
+| Problem | What to Do |
+|---------|-----------|
+| "No XML subscription" | Check that your QRZ subscription is active |
+| Sync failures | Verify your API key is correct |
+| Missing location data | Some QRZ records don't have coordinates |
+| Session errors | These resolve automatically — Log4YM refreshes sessions in the background |

@@ -1,99 +1,60 @@
 # Maps & Globe
 
-Log4YM includes two map visualizations: a 2D interactive map powered by Leaflet and a 3D globe powered by Three.js/WebGL.
+Log4YM includes two map views: an interactive **2D Map** and a **3D Globe**. Both show your station location, target stations, and various overlays.
 
-## 2D Map (Leaflet)
+![3D Globe and 2D Map](images/3d-globe.png)
 
-### Tile Layers
+---
 
-Switch between map styles in **Settings > Map**:
+## 2D Map
 
-| Layer | Description |
-|-------|-------------|
-| **Dark** (default) | Dark-themed map tiles ideal for low-light shack environments |
-| **OSM** | Standard OpenStreetMap tiles |
-| **Satellite** | Satellite/aerial imagery |
-| **Terrain** | Topographic terrain map |
+The 2D Map is powered by Leaflet and provides a familiar flat-map view.
 
-### Markers
+### What You'll See
 
-| Marker | Color | Description |
-|--------|-------|-------------|
-| **Station** | Cyan glow | Your station position (from Settings > Station) |
-| **Target** | Orange | Focused callsign location (from QRZ lookup) |
-| **POTA Spots** | Green triangle | Active Parks on the Air activations |
-| **DX Cluster Spots** | Various | DX spots plotted on map (toggleable) |
+- **Your station** — A glowing cyan dot at your grid square location
+- **Target station** — An orange marker showing who you're focused on, with a line to your station
+- **DX Cluster spots** — Toggle the cluster overlay to see spots as markers (click the map icon in the DX Cluster panel)
+- **POTA activations** — Green triangle markers for Parks on the Air spots
+- **Rotator bearing** — A line showing your antenna direction (when a rotator is connected)
+- **DX News ticker** — Scrolling headlines about DXpeditions and radio news at the bottom of the map
 
-### Day/Night Overlay
+### Map Styles
 
-Toggle the day/night overlay to visualize the solar terminator line on the map:
+Switch between map styles using the layers button on the map:
 
-- **Dark fill** shows the night side of Earth
-- **Dashed orange line** marks the terminator (sunrise/sunset boundary)
-- Updates based on current UTC time
-- Configurable opacity in Settings
+| Style | Best For |
+|-------|----------|
+| **Dark** | Low-light shack environments (default) |
+| **Satellite** | Realistic aerial imagery |
+| **OSM** | Standard OpenStreetMap detail |
+| **Terrain** | Topographic features |
 
-### Gray Line Overlay
+### Day/Night & Gray Line
 
-The gray line (twilight zone) overlay shows enhanced propagation zones:
+Click the sun icon on the map to toggle propagation overlays:
 
-| Zone | Color | Description |
-|------|-------|-------------|
-| **Enhanced DX** | Highlighted band | The prime gray line propagation zone (0 to +/-5 degrees solar altitude) |
-| **Civil Twilight** | Light | Sun 0 to -6 degrees below horizon |
-| **Nautical Twilight** | Medium | Sun -6 to -12 degrees below horizon |
-| **Astronomical Twilight** | Dark | Sun -12 to -18 degrees below horizon |
+- **Day/Night** — Shows the dark side of the Earth with a dashed terminator line
+- **Gray Line** — Highlights the twilight zones where enhanced propagation occurs. The gray line is divided into civil, nautical, and astronomical twilight bands
 
-Both overlays handle world wrapping seamlessly (rendered at -360, 0, and +360 longitude).
+Both overlays update in real time based on UTC.
 
-### Sun and Moon Markers
+---
 
-Optional markers show the current sub-solar and sub-lunar points on the map. Toggle these in Settings.
+## 3D Globe
 
-### Rotator Azimuth Line
-
-When a rotator is connected, a radial line extends from your station position showing the current antenna beam heading. This updates in real-time as the rotator moves.
-
-### DX Cluster Map Overlay
-
-Toggle the DX cluster overlay to see spots as markers on the map. Hover over markers for spot details (callsign, frequency, mode, time).
-
-### POTA Spots
-
-When the POTA panel has spots, they can optionally appear on the map as green triangle markers with park reference information on hover.
-
-## 3D Globe (Three.js/WebGL)
-
-The 3D Globe provides a stunning visualization of your station and contacts:
+The 3D Globe uses WebGL to render a rotating Earth with your contacts plotted in 3D.
 
 ### Features
 
-- **Station Marker** - Your position on the globe
-- **Target Marker** - Focused callsign location with great circle path
-- **Great Circle Animation** - Animated arc showing the signal path between your station and the target
-- **Dynamic Camera** - Camera animates based on the distance to the target station:
-  - < 500 km: 2-second transition
-  - 500-5000 km: Progressive transition
-  - > 5000 km: 5-second transition
-- **Rotator Integration** - Camera angle can follow rotator azimuth
-- **Fullscreen Mode** - Double-click or use the fullscreen button to expand
+- **Great circle paths** — Animated arcs show the signal path between your station and the target
+- **Compass rose** — Shows your current azimuth and bearing
+- **Smart camera** — The view automatically zooms and pans based on the distance to the target station
+- **Rotator integration** — The camera angle can follow your antenna rotator heading
+- **Fullscreen** — Click the expand icon or double-click to go fullscreen
 
 ### Requirements
 
-The 3D Globe requires WebGL support in your browser. If WebGL is unavailable, a fallback message is displayed.
+The 3D Globe needs WebGL support in your browser. All modern browsers and the Electron desktop app support this.
 
-> **Note**: For remote access (non-localhost), WebGL requires a secure context (HTTPS). Use `VITE_HTTPS=true npm run dev` during development, or access via localhost.
-
-## Map Settings
-
-Configure map options in **Settings > Map**:
-
-| Setting | Description |
-|---------|-------------|
-| Tile Layer | Map style (Dark, OSM, Satellite, Terrain) |
-| Day/Night Overlay | Show/hide the day/night terminator |
-| Day/Night Opacity | Transparency of the night overlay |
-| Gray Line Overlay | Show/hide the gray line zones |
-| Gray Line Opacity | Transparency of the gray line |
-| Show Sun Marker | Sub-solar point on map |
-| Show Moon Marker | Sub-lunar point on map |
+> **Note:** If accessing Log4YM remotely (not on localhost), WebGL requires HTTPS. The desktop app handles this automatically.

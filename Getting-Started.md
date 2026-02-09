@@ -1,100 +1,71 @@
 # Getting Started
 
-## Prerequisites
+## What You Need
 
-- **MongoDB** (v7+ recommended) - Used for storing QSOs, settings, and layouts
-- **Node.js 20+** (only for building from source)
-- **.NET 10 SDK** (only for building from source)
+- **MongoDB** (version 7 or newer) — Log4YM uses MongoDB to store your QSOs, settings, and layouts.
+  [Download MongoDB Community Edition](https://www.mongodb.com/try/download/community) or use a free [MongoDB Atlas](https://www.mongodb.com/atlas) cloud instance.
 
-## Installation
+That's it! The desktop app includes everything else.
 
-### Desktop App (Recommended)
+---
 
-Download the latest release for your platform from the [GitHub Releases](https://github.com/brianbruff/Log4YM/releases/latest) page:
+## Download & Install
 
-| Platform | Format | Notes |
-|----------|--------|-------|
-| **Windows x64** | NSIS Installer | Most Windows PCs |
-| **Windows x86** | NSIS Installer | 32-bit Windows |
-| **macOS ARM64** | DMG / ZIP | Apple Silicon (M1/M2/M3/M4) |
-| **Linux x64** | AppImage / DEB | Ubuntu, Debian, and others |
+Grab the latest release for your platform from the [Releases page](https://github.com/brianbruff/Log4YM/releases/latest):
 
-The desktop app bundles the .NET backend server - it starts automatically when you launch Log4YM.
+| Platform | File | Notes |
+|----------|------|-------|
+| **Windows** | `.exe` installer | 64-bit (most PCs) or 32-bit available |
+| **macOS** | `.dmg` disk image | Apple Silicon (M1/M2/M3/M4) |
+| **Linux** | `.AppImage` or `.deb` | Ubuntu, Debian, and others |
 
-### Docker (Development/Server)
+The desktop app bundles the backend server — it starts automatically when you launch Log4YM.
 
-For running Log4YM as a server accessible from any browser:
+> **Tip:** You can also run Log4YM with Docker for a fully containerized setup. See [Building from Source](Building-from-Source) for details.
 
-```bash
-git clone https://github.com/brianbruff/Log4YM.git
-cd Log4YM
-docker compose -f docker-compose.dev.yml up
-```
+---
 
-This starts:
-- **Nginx** reverse proxy on port 8080
-- **.NET backend** with hot reload
-- **Vite frontend** with HMR
-- **MongoDB** on port 27017
+## First Launch — Setup Wizard
 
-Access the app at `http://localhost:8080`.
+When you open Log4YM for the first time, a setup wizard walks you through two steps:
 
-## Initial Setup
+### Step 1: Connect to MongoDB
 
-When you first launch Log4YM, a setup wizard guides you through the essential configuration.
+Enter your MongoDB connection details:
 
-### 1. MongoDB Connection
+- **Connection String** — `mongodb://localhost:27017` for a local install
+- **Database Name** — `Log4YM` (the default)
 
-The setup wizard will ask for your MongoDB connection details:
+Click **Test Connection** to verify everything works before continuing.
 
-- **Connection String**: `mongodb://localhost:27017` (default for local MongoDB)
-- **Database Name**: `Log4YM` (default)
+### Step 2: Set Up Your Station
 
-You can test the connection before proceeding. The wizard will verify connectivity and show available databases.
+![Settings — Station](images/settings.png)
 
-> **Tip**: If running MongoDB in Docker alongside Log4YM Desktop, use `mongodb://localhost:27017`. If using a remote MongoDB instance (e.g., MongoDB Atlas), paste your full connection string.
+Fill in your station details:
 
-### 2. Station Settings
+- **Callsign** — Your amateur radio callsign (required)
+- **Operator Name** — Your name
+- **Grid Square** — Your Maidenhead locator (4 or 6 characters). Latitude and longitude are calculated automatically.
+- **City** and **Country** — Your location
 
-After database setup, configure your station:
+---
 
-| Setting | Description | Example |
-|---------|-------------|---------|
-| **Callsign** | Your amateur radio callsign | `EI6LF` |
-| **Operator Name** | Your name | `Brian` |
-| **Grid Square** | Maidenhead locator (4 or 6 char) | `IO63` |
-| **Latitude** | Auto-calculated from grid, or manual | `53.35` |
-| **Longitude** | Auto-calculated from grid, or manual | `-6.26` |
-| **City** | Your city/town | `Dublin` |
-| **Country** | Your country | `Ireland` |
+## Next Steps
 
-### 3. Optional Integrations
+Once the setup wizard is complete, you'll see the main Log4YM interface:
 
-These can be configured later from the Settings panel:
+![Main Interface](images/main-interface.png)
 
-- **QRZ.com** - Enter your QRZ credentials for callsign lookups (requires XML subscription)
-- **DX Cluster** - Add cluster connections to receive live DX spots
-- **Radio** - Connect to your transceiver via FlexRadio SmartLink, TCI, or Hamlib
-- **Rotator** - Connect to your rotator via hamlib rotctld
-- **AI** - Configure an API key for AI-powered talk points
+Here's what to do next:
 
-## First Steps After Setup
+1. **Explore the interface** — Panels can be dragged, resized, and rearranged. See [The Interface](User-Interface) to learn more.
+2. **Connect a DX Cluster** — Start receiving live spots. See [DX Cluster](DX-Cluster).
+3. **Log your first QSO** — Type a callsign in the Log Entry panel. See [Logging QSOs](QSO-Logging).
+4. **Connect your radio** — Set up CAT control for automatic frequency and mode tracking. See [Radio Control](Radio-Control).
 
-1. **Open the Settings panel** (gear icon or Cmd/Ctrl+,) and verify your station info
-2. **Add a DX Cluster connection** to start receiving spots (see [DX Cluster](DX-Cluster))
-3. **Try logging a QSO** by typing a callsign in the Log Entry panel (see [QSO Logging](QSO-Logging))
-4. **Customize your layout** by dragging panel tabs and adding new panels (see [User Interface](User-Interface))
+---
 
 ## Checking for Updates
 
-Log4YM checks for updates on startup (silently - only notifies when an update is available). You can also check manually via **Help > Check for Updates**.
-
-When an update is available, you'll be prompted to download the latest release from GitHub.
-
-## Default Ports
-
-| Service | Port | Purpose |
-|---------|------|---------|
-| .NET Backend | 5050 | REST API and SignalR hubs |
-| Vite Dev Server | 5173 | Frontend with hot reload (dev only) |
-| MongoDB | 27017 | Database |
+Log4YM checks for updates silently on startup. When a new version is available, you'll see a notification with a link to download it. You can also check manually via **Help > Check for Updates**.

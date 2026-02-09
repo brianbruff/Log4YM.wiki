@@ -1,2 +1,1 @@
----
-Log4YM by Brian Keating (EI6LF) | [GitHub Repository](https://github.com/brianbruff/Log4YM) | [Report an Issue](https://github.com/brianbruff/Log4YM/issues)
+[Log4YM](https://github.com/brianbruff/Log4YM) — Modern amateur radio logging | [Download Latest Release](https://github.com/brianbruff/Log4YM/releases/latest) | [Report an Issue](https://github.com/brianbruff/Log4YM/issues)

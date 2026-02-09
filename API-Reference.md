@@ -1,10 +1,14 @@
 # API Reference
 
-Log4YM exposes a REST API and a SignalR WebSocket hub for real-time communication.
+> This page is for developers and third-party plugin authors. For user documentation, see the [User Guide](Home).
 
-> **Swagger**: In development mode, interactive API docs are available at `http://localhost:5050/swagger`
+Log4YM exposes a **REST API** for data operations and a **SignalR WebSocket hub** for real-time communication.
 
-## REST API Endpoints
+**Swagger**: In development mode, interactive API docs are available at `http://localhost:5050/swagger`
+
+---
+
+## REST API
 
 Base URL: `http://localhost:5050/api`
 
@@ -23,20 +27,10 @@ Base URL: `http://localhost:5050/api`
 | POST | `/qsos` | Create a new QSO |
 | PUT | `/qsos/{id}` | Update an existing QSO |
 | DELETE | `/qsos/{id}` | Delete a QSO |
-| GET | `/qsos/statistics` | Get QSO statistics (counts by band, mode, etc.) |
+| GET | `/qsos/statistics` | Get QSO statistics |
 | POST | `/qsos/search` | Advanced QSO search |
 
-**GET /qsos Query Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `callsign` | string | Filter by callsign (partial match) |
-| `band` | string | Filter by band (e.g., "20m") |
-| `mode` | string | Filter by mode (e.g., "SSB") |
-| `startDate` | datetime | Filter QSOs after this date |
-| `endDate` | datetime | Filter QSOs before this date |
-| `page` | int | Page number (1-based) |
-| `pageSize` | int | Results per page |
+**GET /qsos** query parameters: `callsign`, `band`, `mode`, `startDate`, `endDate`, `page`, `pageSize`
 
 ### Settings
 
@@ -56,9 +50,9 @@ Base URL: `http://localhost:5050/api`
 |--------|----------|-------------|
 | GET | `/qrz/subscription` | Check XML subscription status |
 | PUT | `/qrz/settings` | Update QRZ credentials |
-| GET | `/qrz/lookup/{callsign}` | Lookup a callsign via QRZ XML |
-| POST | `/qrz/upload` | Upload selected QSOs to QRZ logbook |
-| POST | `/qrz/sync` | Sync all unsynced QSOs to QRZ |
+| GET | `/qrz/lookup/{callsign}` | Lookup a callsign |
+| POST | `/qrz/upload` | Upload selected QSOs to QRZ |
+| POST | `/qrz/sync` | Sync all unsynced QSOs |
 | POST | `/qrz/sync/cancel` | Cancel running sync |
 
 ### ADIF
@@ -66,23 +60,23 @@ Base URL: `http://localhost:5050/api`
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | POST | `/adif/import` | Import ADIF file (multipart, 50MB max) |
-| GET | `/adif/export` | Export QSOs to ADIF with optional filters |
-| POST | `/adif/export` | Export selected QSOs to ADIF |
+| GET | `/adif/export` | Export QSOs with optional filters |
+| POST | `/adif/export` | Export selected QSOs |
 
 ### DX Cluster
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/cluster/status` | Get all cluster connection statuses |
+| GET | `/cluster/status` | All cluster connection statuses |
 | POST | `/cluster/connect/{id}` | Connect to a cluster |
-| POST | `/cluster/disconnect/{id}` | Disconnect from a cluster |
-| POST | `/cluster/reconnect/{id}` | Reconnect to a cluster |
+| POST | `/cluster/disconnect/{id}` | Disconnect |
+| POST | `/cluster/reconnect/{id}` | Reconnect |
 
 ### AI
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/ai/talk-points` | Generate AI talk points for a callsign |
+| POST | `/ai/talk-points` | Generate AI talk points |
 | POST | `/ai/chat` | Chat with AI about a callsign |
 | POST | `/ai/test-key` | Validate an AI API key |
 
@@ -110,174 +104,155 @@ Base URL: `http://localhost:5050/api`
 
 ## SignalR Hub
 
-Hub URL: `http://localhost:5050/hubs/log`
+**Hub URL**: `http://localhost:5050/hubs/log`
 
 Connect using the `@microsoft/signalr` client or any SignalR-compatible client.
 
-### Server-to-Client Events
-
-Subscribe to these events to receive real-time updates:
-
-#### Logging Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnCallsignFocused` | `CallsignFocusedEvent` | User focused on a callsign |
-| `OnCallsignLookedUp` | `CallsignLookedUpEvent` | QRZ lookup result with name, grid, bearing, distance |
-| `OnQsoLogged` | `QsoLoggedEvent` | New QSO logged |
-| `OnStationLocation` | `StationLocationEvent` | Station coordinates |
-
-#### DX Cluster Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnSpotReceived` | `SpotReceivedEvent` | New DX cluster spot |
-| `OnSpotSelected` | `SpotSelectedEvent` | User clicked a spot |
-| `OnClusterStatusChanged` | `ClusterStatusChangedEvent` | Cluster connection state change |
-
-#### Radio Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnRigStatus` | `RigStatusEvent` | Radio frequency/mode/TX update |
-| `OnRadioDiscovered` | `RadioDiscoveredEvent` | Radio found on network |
-| `OnRadioRemoved` | `RadioRemovedEvent` | Radio no longer available |
-| `OnRadioConnectionStateChanged` | `RadioConnectionStateChangedEvent` | Connection state change |
-| `OnRadioStateChanged` | `RadioStateChangedEvent` | Frequency/mode/band update |
-| `OnRadioSlicesUpdated` | `RadioSlicesUpdatedEvent` | FlexRadio slices changed |
-
-#### Rotator Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnRotatorPosition` | `RotatorPositionEvent` | Current azimuth and movement |
-
-#### Antenna Genius Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnAntennaGeniusDiscovered` | `AntennaGeniusDiscoveredEvent` | Device found on network |
-| `OnAntennaGeniusDisconnected` | `AntennaGeniusDisconnectedEvent` | Device disconnected |
-| `OnAntennaGeniusStatus` | `AntennaGeniusStatusEvent` | Full device status |
-| `OnAntennaGeniusPortChanged` | `AntennaGeniusPortChangedEvent` | Port antenna/band changed |
-
-#### PGXL Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnPgxlDiscovered` | `PgxlDiscoveredEvent` | Amplifier found |
-| `OnPgxlDisconnected` | `PgxlDisconnectedEvent` | Amplifier disconnected |
-| `OnPgxlStatus` | `PgxlStatusEvent` | Full amplifier status with meters |
-
-#### Hamlib Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnHamlibRigList` | `HamlibRigListEvent` | Available rig models |
-| `OnHamlibRigCaps` | `HamlibRigCapsEvent` | Rig capabilities |
-| `OnHamlibSerialPorts` | `HamlibSerialPortsEvent` | Available serial ports |
-| `OnHamlibConfigLoaded` | `HamlibConfigLoadedEvent` | Saved rig configuration |
-| `OnHamlibStatus` | `HamlibStatusEvent` | Hamlib connection status |
-
-#### SmartUnlink Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnSmartUnlinkRadioAdded` | `SmartUnlinkRadioAddedEvent` | Radio added |
-| `OnSmartUnlinkRadioUpdated` | `SmartUnlinkRadioUpdatedEvent` | Radio updated |
-| `OnSmartUnlinkRadioRemoved` | `SmartUnlinkRadioRemovedEvent` | Radio removed |
-| `OnSmartUnlinkStatus` | `SmartUnlinkStatusEvent` | Full radio list |
-
-#### Sync Events
-
-| Event | Payload | Description |
-|-------|---------|-------------|
-| `OnQrzSyncProgress` | `QrzSyncProgressEvent` | QRZ sync progress update |
-
-### Client-to-Server Methods
-
-Invoke these methods from the client:
+### Server → Client Events
 
 #### Logging
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `FocusCallsign` | `CallsignFocusedEvent` | Trigger QRZ lookup |
-| `SelectSpot` | `SpotSelectedEvent` | Select a DX cluster spot |
+| Event | Description |
+|-------|-------------|
+| `OnCallsignFocused` | User focused on a callsign |
+| `OnCallsignLookedUp` | QRZ lookup result with name, grid, bearing, distance |
+| `OnQsoLogged` | New QSO logged |
+| `OnStationLocation` | Station coordinates |
 
-#### Radio Control
+#### DX Cluster
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `StartRadioDiscovery` | `StartRadioDiscoveryCommand` | Begin radio discovery |
-| `StopRadioDiscovery` | `StopRadioDiscoveryCommand` | Stop discovery |
-| `ConnectRadio` | `ConnectRadioCommand` | Connect to radio |
-| `DisconnectRadio` | `DisconnectRadioCommand` | Disconnect from radio |
-| `SelectRadioSlice` | `SelectRadioSliceCommand` | Select FlexRadio slice |
-| `SelectRadioInstance` | `SelectRadioInstanceCommand` | Select TCI instance |
-| `RequestRadioStatus` | (none) | Get current radio states |
+| Event | Description |
+|-------|-------------|
+| `OnSpotReceived` | New DX cluster spot |
+| `OnSpotSelected` | User clicked a spot |
+| `OnClusterStatusChanged` | Cluster connection state change |
 
-#### Hamlib
+#### Radio
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `GetHamlibRigList` | (none) | Get supported rig models |
-| `GetHamlibRigCaps` | `modelId: int` | Get rig capabilities |
-| `GetHamlibSerialPorts` | (none) | Get available serial ports |
-| `GetHamlibConfig` | (none) | Get saved config |
-| `ConnectHamlibRig` | `HamlibRigConfigDto` | Connect with config |
-| `DisconnectHamlibRig` | (none) | Disconnect Hamlib rig |
-| `DeleteHamlibConfig` | (none) | Delete saved config |
-
-#### TCI
-
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `ConnectTci` | `host, port, name` | Connect to TCI server |
-| `DisconnectTci` | (none) | Disconnect TCI |
-| `DeleteTciConfig` | (none) | Delete TCI config |
+| Event | Description |
+|-------|-------------|
+| `OnRigStatus` | Radio frequency/mode/TX update |
+| `OnRadioDiscovered` | Radio found on network |
+| `OnRadioRemoved` | Radio no longer available |
+| `OnRadioConnectionStateChanged` | Connection state change |
+| `OnRadioStateChanged` | Frequency/mode/band update |
+| `OnRadioSlicesUpdated` | FlexRadio slices changed |
 
 #### Rotator
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `CommandRotator` | `RotatorCommandEvent` | Move rotator to azimuth |
-| `StopRotator` | (none) | Stop rotator movement |
-| `RequestRotatorStatus` | (none) | Get current position |
+| Event | Description |
+|-------|-------------|
+| `OnRotatorPosition` | Current azimuth and movement state |
 
 #### Antenna Genius
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `SelectAntenna` | `SelectAntennaCommand` | Select antenna for port |
-| `RequestAntennaGeniusStatus` | (none) | Get device status |
+| Event | Description |
+|-------|-------------|
+| `OnAntennaGeniusDiscovered` | Device found on network |
+| `OnAntennaGeniusDisconnected` | Device disconnected |
+| `OnAntennaGeniusStatus` | Full device status |
+| `OnAntennaGeniusPortChanged` | Port antenna/band changed |
 
 #### PGXL
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `SetPgxlOperate` | `SetPgxlOperateCommand` | Switch to operate mode |
-| `SetPgxlStandby` | `SetPgxlStandbyCommand` | Switch to standby |
-| `DisablePgxlFlexRadioPairing` | `DisablePgxlFlexRadioPairingCommand` | Disable FlexRadio pairing |
-| `RequestPgxlStatus` | (none) | Get amplifier status |
+| Event | Description |
+|-------|-------------|
+| `OnPgxlDiscovered` | Amplifier found |
+| `OnPgxlDisconnected` | Amplifier disconnected |
+| `OnPgxlStatus` | Full amplifier status with meters |
+
+#### Hamlib
+
+| Event | Description |
+|-------|-------------|
+| `OnHamlibRigList` | Available rig models |
+| `OnHamlibRigCaps` | Rig capabilities |
+| `OnHamlibSerialPorts` | Available serial ports |
+| `OnHamlibConfigLoaded` | Saved rig configuration |
+| `OnHamlibStatus` | Connection status |
 
 #### SmartUnlink
 
-| Method | Parameters | Description |
-|--------|-----------|-------------|
-| `AddSmartUnlinkRadio` | `SmartUnlinkRadioDto` | Add a radio |
-| `UpdateSmartUnlinkRadio` | `id, SmartUnlinkRadioDto` | Update radio config |
-| `RemoveSmartUnlinkRadio` | `id: string` | Remove a radio |
-| `SetSmartUnlinkRadioEnabled` | `id, enabled` | Enable/disable radio |
-| `RequestSmartUnlinkStatus` | (none) | Get all radios |
+| Event | Description |
+|-------|-------------|
+| `OnSmartUnlinkRadioAdded` / `Updated` / `Removed` | Radio changes |
+| `OnSmartUnlinkStatus` | Full radio list |
+
+#### Sync
+
+| Event | Description |
+|-------|-------------|
+| `OnQrzSyncProgress` | QRZ sync progress update |
+
+### Client → Server Methods
+
+#### Logging
+
+| Method | Description |
+|--------|-------------|
+| `FocusCallsign` | Trigger QRZ lookup |
+| `SelectSpot` | Select a DX cluster spot |
+
+#### Radio Control
+
+| Method | Description |
+|--------|-------------|
+| `StartRadioDiscovery` / `StopRadioDiscovery` | Radio discovery |
+| `ConnectRadio` / `DisconnectRadio` | Radio connection |
+| `SelectRadioSlice` | Select FlexRadio slice |
+| `SelectRadioInstance` | Select TCI instance |
+| `RequestRadioStatus` | Get current radio states |
+
+#### Hamlib
+
+| Method | Description |
+|--------|-------------|
+| `GetHamlibRigList` | Get supported rig models |
+| `GetHamlibRigCaps` | Get rig capabilities |
+| `GetHamlibSerialPorts` | Get available serial ports |
+| `ConnectHamlibRig` / `DisconnectHamlibRig` | Hamlib connection |
+| `GetHamlibConfig` / `DeleteHamlibConfig` | Config management |
+
+#### TCI
+
+| Method | Description |
+|--------|-------------|
+| `ConnectTci` / `DisconnectTci` | TCI connection |
+| `DeleteTciConfig` | Delete TCI config |
+
+#### Rotator
+
+| Method | Description |
+|--------|-------------|
+| `CommandRotator` | Move rotator to azimuth |
+| `StopRotator` | Stop rotator movement |
+| `RequestRotatorStatus` | Get current position |
+
+#### Antenna Genius
+
+| Method | Description |
+|--------|-------------|
+| `SelectAntenna` | Select antenna for port |
+| `RequestAntennaGeniusStatus` | Get device status |
+
+#### PGXL
+
+| Method | Description |
+|--------|-------------|
+| `SetPgxlOperate` / `SetPgxlStandby` | Mode control |
+| `DisablePgxlFlexRadioPairing` | Disable FlexRadio pairing |
+| `RequestPgxlStatus` | Get amplifier status |
+
+#### SmartUnlink
+
+| Method | Description |
+|--------|-------------|
+| `AddSmartUnlinkRadio` / `UpdateSmartUnlinkRadio` / `RemoveSmartUnlinkRadio` | Radio management |
+| `SetSmartUnlinkRadioEnabled` | Enable/disable radio |
+| `RequestSmartUnlinkStatus` | Get all radios |
 
 ---
 
-## Third-Party Plugin API
+## Third-Party Plugins
 
-Log4YM is designed to support third-party plugins using the same SignalR and REST APIs documented above. Plugins can be written in any language that supports:
-
-- HTTP requests (for REST API)
-- WebSocket connections (for SignalR)
-
-See the [Architecture](Architecture) page for the planned API key authentication system.
+Log4YM supports third-party plugins using the same SignalR and REST APIs documented above. Plugins can be written in any language that supports HTTP requests and WebSocket connections.

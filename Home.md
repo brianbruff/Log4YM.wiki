@@ -1,65 +1,53 @@
-# Log4YM - Amateur Radio Logging for Young Men
+# Log4YM
 
-> A modern, modular amateur radio logging application - because Log4OM is for Old Men
+> **Modern amateur radio logging** — because Log4OM is for Old Men.
 
-**Log4YM** is a next-generation amateur radio logging application built with modern web technologies. It provides a cross-platform, modular, plugin-based architecture that allows operators to customize their logging experience with drag-and-drop dockable panels.
+Log4YM is a next-generation amateur radio logging application that runs on Windows, macOS, and Linux. With a drag-and-drop panel layout, real-time DX cluster integration, interactive maps, and AI-powered talk points, it brings your shack into the modern era.
 
-## Key Features
+![Main Interface](images/main-interface.png)
 
-- **Cross-Platform Desktop App** - Runs on Windows, macOS, and Linux via Electron
-- **Multi-Device Access** - Also accessible from any browser on the network (tablet, phone, laptop)
-- **Drag-and-Drop Panel Layout** - Fully customizable UI with 18+ dockable panels
-- **Real-Time DX Cluster** - Live DX spots with filtering, band selection, and map overlay
-- **Radio CAT Control** - FlexRadio SmartLink, TCI (Expert Electronics), and Hamlib support
-- **Rotator Control** - Hamlib rotctld integration with azimuth visualization on maps
-- **Antenna Genius** - 4O3A Antenna Genius device control and monitoring
-- **PGXL Amplifier** - Expert Electronics PGXL amplifier monitoring and control
-- **QRZ Integration** - Callsign lookups and QRZ Logbook synchronization
-- **AI Assistant** - AI-powered talk points and chat (Anthropic Claude or OpenAI GPT)
-- **Interactive Maps** - 2D Leaflet maps and 3D WebGL globe with day/night overlay
-- **POTA Integration** - Parks on the Air active spot display
-- **Space Weather** - Real-time SFI, K-index, and sunspot numbers
-- **ADIF Import/Export** - Full ADIF file support with duplicate detection
-- **Contest & DXpedition Tracking** - Upcoming contests and active DXpeditions
+---
 
-## Architecture
+## Highlights
 
-Log4YM uses a modern client-server architecture:
+- **Drag-and-drop panels** — Arrange your workspace exactly how you want it with 18+ dockable panels
+- **Real-time DX Cluster** — Live spots with filtering, band selection, and map overlay
+- **Interactive maps** — 2D satellite maps and a 3D WebGL globe with day/night overlay
+- **Radio CAT control** — FlexRadio SmartLink, TCI (Expert Electronics), and Hamlib (300+ rigs)
+- **QRZ integration** — Callsign lookups with photos, flags, and logbook sync
+- **AI assistant** — Talk points and chat powered by Claude or ChatGPT
+- **Cross-platform** — Desktop app for Windows, macOS, and Linux, plus browser access from tablets and phones
+- **ADIF support** — Full import/export with duplicate detection
 
-```
-Browser / Electron App
-        |
-    React Frontend (Vite + TypeScript)
-        |
-    SignalR WebSocket + REST API
-        |
-    .NET 10 Backend Server
-        |
-    MongoDB Database
-        |
-    Hardware (Radio, Rotator, Antenna Switch, Amplifier)
-```
+---
 
-The server runs on your shack PC and connects to all hardware. Clients connect via any web browser or the Electron desktop app.
+## User Guide
 
-## Getting Started
+New to Log4YM? Start here:
 
-1. **[Installation](Getting-Started)** - Download and install Log4YM
-2. **[Initial Setup](Getting-Started#initial-setup)** - Configure MongoDB and station settings
-3. **[User Interface](User-Interface)** - Learn the panel-based layout system
-4. **[QSO Logging](QSO-Logging)** - Start logging contacts
+1. **[Getting Started](Getting-Started)** — Download, install, and configure Log4YM
+2. **[The Interface](User-Interface)** — Learn the panel-based layout system
+3. **[Logging QSOs](QSO-Logging)** — Start making and recording contacts
+4. **[DX Cluster](DX-Cluster)** — Connect to cluster nodes and monitor band activity
+5. **[Maps & Globe](Maps-and-Globe)** — Explore the 2D map and 3D globe
+6. **[QRZ Integration](QRZ-Integration)** — Set up callsign lookups and logbook sync
+7. **[AI Assistant](AI-Assistant)** — Get AI-powered talk points during QSOs
 
-## Quick Links
+## Equipment Setup
 
-| Topic | Description |
-|-------|-------------|
-| [DX Cluster](DX-Cluster) | Connect to DX cluster nodes |
-| [Radio Control](Radio-Control) | Setup FlexRadio, TCI, or Hamlib |
-| [Rotator Control](Rotator-Control) | Configure rotator integration |
-| [QRZ Integration](QRZ-Integration) | Callsign lookups and logbook sync |
-| [Maps & Globe](Maps-and-Globe) | 2D and 3D map features |
-| [AI Assistant](AI-Assistant) | AI-powered talk points |
-| [Settings Reference](Settings) | Complete settings documentation |
-| [Building from Source](Building-from-Source) | Developer guide |
-| [Architecture](Architecture) | Technical overview |
-| [API Reference](API-Reference) | REST and SignalR API docs |
+- **[Radio Control](Radio-Control)** — Connect your transceiver (FlexRadio, TCI, or Hamlib)
+- **[Rotator Control](Rotator-Control)** — Set up antenna rotator integration
+- **[Antenna Genius](Antenna-Genius)** — Configure 4O3A Antenna Genius switching
+- **[PGXL Amplifier](PGXL-Amplifier)** — Monitor your Expert PGXL amplifier
+
+## Reference
+
+- **[Settings](Settings)** — All configuration options explained
+- **[ADIF Import/Export](ADIF-Import-Export)** — Importing and exporting log data
+- **[Space Weather & Data](Space-Weather-and-Data)** — Propagation indices, contests, DXpeditions, and POTA
+
+## For Developers
+
+- **[Architecture](Architecture)** — Technical overview of the codebase
+- **[API Reference](API-Reference)** — REST and SignalR API documentation
+- **[Building from Source](Building-from-Source)** — Development environment setup

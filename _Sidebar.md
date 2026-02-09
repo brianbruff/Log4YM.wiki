@@ -1,31 +1,28 @@
-## Log4YM Wiki
+### [Home](Home)
 
-**Getting Started**
-- [Home](Home)
-- [Installation & Setup](Getting-Started)
-- [User Interface](User-Interface)
+---
 
-**Core Features**
-- [QSO Logging](QSO-Logging)
+**User Guide**
+- [Getting Started](Getting-Started)
+- [The Interface](User-Interface)
+- [Logging QSOs](QSO-Logging)
 - [DX Cluster](DX-Cluster)
-- [ADIF Import/Export](ADIF-Import-Export)
+- [Maps & Globe](Maps-and-Globe)
 - [QRZ Integration](QRZ-Integration)
+- [AI Assistant](AI-Assistant)
 
-**Equipment Control**
+**Equipment**
 - [Radio Control](Radio-Control)
 - [Rotator Control](Rotator-Control)
 - [Antenna Genius](Antenna-Genius)
 - [PGXL Amplifier](PGXL-Amplifier)
 
-**Maps & Visualization**
-- [Maps & Globe](Maps-and-Globe)
+**Reference**
+- [Settings](Settings)
+- [ADIF Import/Export](ADIF-Import-Export)
 - [Space Weather & Data](Space-Weather-and-Data)
 
-**Advanced**
-- [AI Assistant](AI-Assistant)
-- [Settings Reference](Settings)
-
-**Development**
+**Developer Docs**
 - [Architecture](Architecture)
 - [API Reference](API-Reference)
 - [Building from Source](Building-from-Source)
