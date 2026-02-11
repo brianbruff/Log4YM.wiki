@@ -15,7 +15,8 @@ The 2D Map is powered by Leaflet and provides a familiar flat-map view.
 - **Your station** — A glowing cyan dot at your grid square location
 - **Target station** — An orange marker showing who you're focused on, with a line to your station
 - **DX Cluster spots** — Toggle the cluster overlay to see spots as markers (click the map icon in the DX Cluster panel)
-- **POTA activations** — Green triangle markers for Parks on the Air spots
+- **POTA park markers** — Green pine tree markers showing Parks on the Air activator locations, with coordinates automatically looked up from the POTA API
+- **Satellite tracking** — Real-time positions and orbital tracks of amateur radio satellites ([details](Satellite-Tracking))
 - **Rotator bearing** — A line showing your antenna direction (when a rotator is connected)
 - **DX News ticker** — Scrolling headlines about DXpeditions and radio news at the bottom of the map
 
@@ -38,6 +39,14 @@ Click the sun icon on the map to toggle propagation overlays:
 - **Gray Line** — Highlights the twilight zones where enhanced propagation occurs. The gray line is divided into civil, nautical, and astronomical twilight bands
 
 Both overlays update in real time based on UTC.
+
+### Satellite Tracking
+
+Click the **satellite icon** on the map to toggle the satellite overlay. When enabled, you'll see real-time positions and orbital tracks of amateur radio satellites (ISS, AO-91, SO-50, and more). See [Satellite Tracking](Satellite-Tracking) for full details.
+
+### POTA Park Markers
+
+When POTA spots are loaded, activator locations are plotted as green pine tree markers on the map. Park coordinates are automatically enriched from the POTA API and cached for 24 hours.
 
 ---
 

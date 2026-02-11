@@ -10,7 +10,11 @@ Log4YM uses a **drag-and-drop panel layout** — every panel can be moved, resiz
 
 ### Adding a Panel
 
-Click the **+** button on any tab bar to add a new panel. A list of all available panels appears — just click one to add it.
+Click the **+** button on any tab bar to open the **Add Panel** dialog. Panels are organized into categories — Logging, Maps & Navigation, Radio & Equipment, and Information — making it easy to find what you need. Use the **search filter** at the top to quickly find a specific panel by name.
+
+![Panel Picker](images/panel-picker.png)
+
+Panels already in your layout are greyed out to prevent duplicates. Click any available panel to add it to the tabset.
 
 ### Moving Panels Around
 
@@ -52,6 +56,7 @@ Log4YM comes with **18+ panels** you can add to your workspace:
 | Panel | What It Does |
 |-------|-------------|
 | **Rig Control** | Connect and monitor your radio (FlexRadio, TCI, or Hamlib) |
+| **CW Keyer** | Send Morse code with macros and speed control ([details](CW-Keyer)) |
 | **Rotator** | Antenna rotator display and control |
 | **Antenna Genius** | 4O3A antenna switch monitoring and control |
 | **PGXL Amplifier** | Expert PGXL amplifier meters and status |
@@ -109,4 +114,5 @@ Log4YM supports three themes in **Settings > Appearance**:
 | Shortcut | Action |
 |----------|--------|
 | `Cmd/Ctrl + ,` | Open Settings |
+| `Escape` | Clear QSO form |
 | `F11` | Toggle fullscreen |

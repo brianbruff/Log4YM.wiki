@@ -8,8 +8,10 @@
 - [Logging QSOs](QSO-Logging)
 - [DX Cluster](DX-Cluster)
 - [Maps & Globe](Maps-and-Globe)
+- [Satellite Tracking](Satellite-Tracking)
 - [QRZ Integration](QRZ-Integration)
 - [AI Assistant](AI-Assistant)
+- [CW Keyer](CW-Keyer)
 
 **Equipment**
 - [Radio Control](Radio-Control)

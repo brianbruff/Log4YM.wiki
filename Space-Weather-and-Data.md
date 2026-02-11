@@ -49,7 +49,7 @@ The **Contests** panel shows:
 
 ## POTA (Parks on the Air)
 
-The **POTA** panel shows currently active Parks on the Air activations with callsign, frequency, mode, and park details. POTA spots can also appear as green triangle markers on the 2D Map.
+The **POTA** panel shows currently active Parks on the Air activations with callsign, frequency, mode, and park details. POTA activators are plotted as **green pine tree markers** on the 2D Map with their geographic park locations. Park coordinates are automatically enriched from the POTA API and cached for 24 hours to minimize API calls.
 
 ---
 

@@ -16,8 +16,8 @@ Your station identity and location.
 |---------|-------------|
 | **Callsign** | Your amateur radio callsign (required) |
 | **Operator Name** | Your name |
-| **Grid Square** | Maidenhead locator (4 or 6 characters) |
-| **Latitude / Longitude** | Auto-calculated from your grid, or enter manually |
+| **Grid Square** | Maidenhead locator (4 or 6 characters). Entering a grid square auto-calculates coordinates. |
+| **Latitude / Longitude** | Auto-calculated from your grid square, or enter manually. Auto-fill only happens when coordinates are empty or were previously auto-filled — manually entered coordinates are preserved. |
 | **City** | Your city or town |
 | **Country** | Your country |
 
@@ -41,10 +41,12 @@ See [QRZ Integration](QRZ-Integration) for setup details.
 | Setting | Default | Description |
 |---------|---------|-------------|
 | **Enabled** | Off | Turn on rotator integration |
-| **IP Address** | `127.0.0.1` | rotctld hostname |
+| **Rotator Model** | — | Select from 50+ Hamlib-supported models or browse by manufacturer |
+| **Connection Type** | Network | Network (TCP to rotctld) or Serial (direct connection) |
+| **IP Address** | `127.0.0.1` | rotctld hostname (Network mode) |
 | **Port** | `4533` | rotctld port |
 | **Polling Interval** | 500ms | How often to read position (100-5000ms) |
-| **Presets** | N/E/S/W | Named direction presets |
+| **Rotator ID** | `default` | Identifier for this rotator |
 
 See [Rotator Control](Rotator-Control) for setup details.
 
@@ -67,6 +69,16 @@ Click **Test Connection** to verify connectivity.
 |---------|---------|-------------|
 | **Theme** | Dark | Dark, Light, or System |
 | **Compact Mode** | Off | Reduce padding and spacing throughout the UI |
+
+---
+
+## Map
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Satellite Tracking** | Off | Show amateur radio satellite positions and orbital tracks on the 2D Map |
+
+See [Satellite Tracking](Satellite-Tracking) for details on the satellite overlay.
 
 ---
 

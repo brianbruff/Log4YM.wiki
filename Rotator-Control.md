@@ -6,28 +6,48 @@ Log4YM connects to your antenna rotator through the **Hamlib rotctld** protocol,
 
 ## What You Need
 
-A rotator controller running **rotctld** (part of [Hamlib](https://hamlib.github.io/)), or a controller that natively speaks the rotctld protocol.
+A rotator controller supported by [Hamlib](https://hamlib.github.io/). Log4YM can connect in two ways:
 
-Start rotctld on the machine connected to your rotator:
-
-```
-rotctld -m <model_number> -r /dev/ttyUSB0 -T 0.0.0.0 -t 4533
-```
-
-Replace `<model_number>` with your rotator's Hamlib model (e.g., 601 for Yaesu GS-232A).
+- **Network** — Connect to an existing **rotctld** daemon via TCP (default)
+- **Serial** — Direct serial port connection to the rotator controller
 
 ---
 
 ## Setup
 
-Go to **Settings > Rotator** and configure:
+Go to **Settings > Rotator** to configure your rotator.
+
+![Rotator Settings](images/rotator-settings.png)
+
+### 1. Enable Rotator Control
+
+Toggle **Enable Rotator Control** to turn on the integration.
+
+### 2. Select Your Rotator Model
+
+Choose your rotator from the dropdown list of **50+ Hamlib-supported models**, or click **Browse Models** to search by manufacturer or model name. Supported models include Yaesu GS-232A/B, SPID, M2 RC2800, Hy-Gain, Prosistel, and many more.
+
+### 3. Choose Connection Type
+
+| Type | Description |
+|------|-------------|
+| **Network** | Connect to an existing rotctld TCP server. Use this if rotctld runs on the same or a remote machine. |
+| **Serial** | Direct serial port connection. Log4YM manages the rotator directly without needing a separate rotctld daemon. |
+
+### 4. Configure Connection
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Enabled** | Off | Turn on rotator integration |
-| **IP Address** | `127.0.0.1` | Where rotctld is running |
+| **IP Address** | `127.0.0.1` | Where rotctld is running (Network mode) |
 | **Port** | `4533` | rotctld port |
-| **Polling Interval** | 500ms | How often to read the position |
+| **Polling Interval** | 500ms | How often to read the position (100-5000ms) |
+| **Rotator ID** | `default` | Identifier for this rotator (useful with multiple rotators) |
+
+Click **Test Connection** to verify connectivity before saving.
+
+### Setup Help
+
+Click the **"Need help setting up rotctld?"** banner at the top of the Rotator settings for platform-specific installation instructions (Windows, Linux, macOS).
 
 ### Direction Presets
 

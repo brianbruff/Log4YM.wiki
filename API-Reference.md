@@ -89,8 +89,21 @@ Base URL: `http://localhost:5050/api`
 | GET | `/contests` | Upcoming contests |
 | GET | `/contests/live` | Currently live contests |
 | GET | `/dxnews` | DX news headlines |
-| GET | `/pota/spots` | Active POTA spots |
+| GET | `/pota/spots` | Active POTA spots (with coordinate enrichment) |
 | GET | `/plugins` | Available plugins list |
+
+### Satellites
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/satellites/tle` | Fetch TLE data for specified satellites |
+| GET | `/satellites/list` | List available amateur radio satellites |
+
+### Hamlib
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/hamlib/rotators` | List supported Hamlib rotator models |
 
 ### Setup
 
@@ -178,6 +191,12 @@ Connect using the `@microsoft/signalr` client or any SignalR-compatible client.
 | `OnSmartUnlinkRadioAdded` / `Updated` / `Removed` | Radio changes |
 | `OnSmartUnlinkStatus` | Full radio list |
 
+#### CW Keyer
+
+| Event | Description |
+|-------|-------------|
+| `OnCwKeyerState` | CW keyer state update (keying status, speed, message) |
+
 #### Sync
 
 | Event | Description |
@@ -242,6 +261,15 @@ Connect using the `@microsoft/signalr` client or any SignalR-compatible client.
 | `SetPgxlOperate` / `SetPgxlStandby` | Mode control |
 | `DisablePgxlFlexRadioPairing` | Disable FlexRadio pairing |
 | `RequestPgxlStatus` | Get amplifier status |
+
+#### CW Keyer
+
+| Method | Description |
+|--------|-------------|
+| `SendCwMessage` | Send a CW message |
+| `StopCwMessage` | Stop CW transmission |
+| `SetCwSpeed` | Set keyer speed (WPM) |
+| `RequestCwKeyerState` | Get current keyer state |
 
 #### SmartUnlink
 

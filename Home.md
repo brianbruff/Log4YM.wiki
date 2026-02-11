@@ -10,13 +10,15 @@ Log4YM is a next-generation amateur radio logging application that runs on Windo
 
 ## Highlights
 
-- **Drag-and-drop panels** — Arrange your workspace exactly how you want it with 18+ dockable panels
+- **Drag-and-drop panels** — Arrange your workspace exactly how you want it with 20+ dockable panels
 - **Real-time DX Cluster** — Live spots with filtering, band selection, and map overlay
-- **Interactive maps** — 2D satellite maps and a 3D WebGL globe with day/night overlay
+- **Interactive maps** — 2D satellite maps and a 3D WebGL globe with day/night overlay and satellite tracking
 - **Radio CAT control** — FlexRadio SmartLink, TCI (Expert Electronics), and Hamlib (300+ rigs)
 - **QRZ integration** — Callsign lookups with photos, flags, and logbook sync
 - **AI assistant** — Talk points and chat powered by Claude or ChatGPT
 - **Cross-platform** — Desktop app for Windows, macOS, and Linux, plus browser access from tablets and phones
+- **CW Keyer** — Built-in Morse code keyer with macros and speed control
+- **Satellite tracking** — Real-time amateur radio satellite positions and orbital paths on the map
 - **ADIF support** — Full import/export with duplicate detection
 
 ---
@@ -30,8 +32,10 @@ New to Log4YM? Start here:
 3. **[Logging QSOs](QSO-Logging)** — Start making and recording contacts
 4. **[DX Cluster](DX-Cluster)** — Connect to cluster nodes and monitor band activity
 5. **[Maps & Globe](Maps-and-Globe)** — Explore the 2D map and 3D globe
-6. **[QRZ Integration](QRZ-Integration)** — Set up callsign lookups and logbook sync
-7. **[AI Assistant](AI-Assistant)** — Get AI-powered talk points during QSOs
+6. **[Satellite Tracking](Satellite-Tracking)** — Track amateur radio satellites in real time
+7. **[QRZ Integration](QRZ-Integration)** — Set up callsign lookups and logbook sync
+8. **[AI Assistant](AI-Assistant)** — Get AI-powered talk points during QSOs
+9. **[CW Keyer](CW-Keyer)** — Send CW with macros and speed control
 
 ## Equipment Setup
 
