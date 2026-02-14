@@ -2,13 +2,18 @@
 
 ---
 
-**User Guide**
-- [Getting Started](Getting-Started)
+**Getting Started**
+- [Quick Start](Getting-Started)
 - [The Interface](User-Interface)
+- [Database Setup](Database)
+
+**Features**
 - [Logging QSOs](QSO-Logging)
 - [DX Cluster](DX-Cluster)
 - [Maps & Globe](Maps-and-Globe)
+- [POTA](POTA)
 - [Satellite Tracking](Satellite-Tracking)
+- [Propagation & Solar](Space-Weather-and-Data)
 - [QRZ Integration](QRZ-Integration)
 - [AI Assistant](AI-Assistant)
 - [CW Keyer](CW-Keyer)
@@ -22,7 +27,6 @@
 **Reference**
 - [Settings](Settings)
 - [ADIF Import/Export](ADIF-Import-Export)
-- [Space Weather & Data](Space-Weather-and-Data)
 
 **Developer Docs**
 - [Architecture](Architecture)

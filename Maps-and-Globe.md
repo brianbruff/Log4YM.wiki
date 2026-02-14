@@ -2,7 +2,7 @@
 
 Log4YM includes two map views: an interactive **2D Map** and a **3D Globe**. Both show your station location, target stations, and various overlays.
 
-![3D Globe and 2D Map](images/3d-globe.png)
+![2D Map with Day/Night Overlay](images/2d-map.png)
 
 ---
 

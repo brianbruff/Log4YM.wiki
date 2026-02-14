@@ -2,7 +2,7 @@
 
 > **Modern amateur radio logging** — because Log4OM is for Old Men.
 
-Log4YM is a next-generation amateur radio logging application that runs on Windows, macOS, and Linux. With a drag-and-drop panel layout, real-time DX cluster integration, interactive maps, and AI-powered talk points, it brings your shack into the modern era.
+Log4YM is a next-generation amateur radio logging application for Windows, macOS, and Linux. Drag-and-drop panels, real-time DX cluster, interactive maps, AI-powered talk points, and cloud sync bring your shack into the modern era.
 
 <img alt="image" src="https://github.com/user-attachments/assets/3532a2c6-d4b1-4df1-b6c3-18d53b97a3dc" />
 
@@ -11,48 +11,61 @@ Log4YM is a next-generation amateur radio logging application that runs on Windo
 
 ## Highlights
 
-- **Drag-and-drop panels** — Arrange your workspace exactly how you want it with 20+ dockable panels
+- **Drag-and-drop panels** — Arrange your workspace with 20+ dockable panels
 - **Real-time DX Cluster** — Live spots with filtering, band selection, and map overlay
-- **Interactive maps** — 2D satellite maps and a 3D WebGL globe with day/night overlay and satellite tracking
+- **Interactive maps** — 2D satellite map and 3D WebGL globe with day/night overlay and satellite tracking
+- **POTA integration** — Live Parks on the Air activator spots with map markers
 - **Radio CAT control** — FlexRadio SmartLink, TCI (Expert Electronics), and Hamlib (300+ rigs)
 - **QRZ integration** — Callsign lookups with photos, flags, and logbook sync
 - **AI assistant** — Talk points and chat powered by Claude or ChatGPT
-- **Cross-platform** — Desktop app for Windows, macOS, and Linux, plus browser access from tablets and phones
+- **Local or Cloud database** — Store data locally with LiteDB or sync across devices with MongoDB
+- **Cross-platform** — Desktop app for Windows, macOS, and Linux, plus browser access
 - **CW Keyer** — Built-in Morse code keyer with macros and speed control
-- **Satellite tracking** — Real-time amateur radio satellite positions and orbital paths on the map
+- **Satellite tracking** — Real-time amateur radio satellite positions on the map
+- **Propagation data** — 24-hour band condition forecasts and solar imagery
 - **ADIF support** — Full import/export with duplicate detection
 
 ---
 
-## User Guide
+## Quick Start
 
 New to Log4YM? Start here:
 
-1. **[Getting Started](Getting-Started)** — Download, install, and configure Log4YM
-2. **[The Interface](User-Interface)** — Learn the panel-based layout system
-3. **[Logging QSOs](QSO-Logging)** — Start making and recording contacts
-4. **[DX Cluster](DX-Cluster)** — Connect to cluster nodes and monitor band activity
-5. **[Maps & Globe](Maps-and-Globe)** — Explore the 2D map and 3D globe
-6. **[Satellite Tracking](Satellite-Tracking)** — Track amateur radio satellites in real time
-7. **[QRZ Integration](QRZ-Integration)** — Set up callsign lookups and logbook sync
-8. **[AI Assistant](AI-Assistant)** — Get AI-powered talk points during QSOs
-9. **[CW Keyer](CW-Keyer)** — Send CW with macros and speed control
+1. **[Getting Started](Getting-Started)** — Download, install, and first launch
+2. **[The Interface](User-Interface)** — Learn the panel-based layout
+3. **[Logging QSOs](QSO-Logging)** — Start recording contacts
+
+---
+
+## Feature Guides
+
+| Guide | Description |
+|-------|-------------|
+| [DX Cluster](DX-Cluster) | Connect to cluster nodes and monitor band activity |
+| [Maps & Globe](Maps-and-Globe) | 2D map and 3D globe with overlays |
+| [POTA](POTA) | Parks on the Air activator tracking |
+| [Propagation & Solar](Space-Weather-and-Data) | Band conditions, solar data, contests, DXpeditions |
+| [Satellite Tracking](Satellite-Tracking) | Track amateur radio satellites in real time |
+| [QRZ Integration](QRZ-Integration) | Callsign lookups and logbook sync |
+| [AI Assistant](AI-Assistant) | AI-powered talk points during QSOs |
+| [CW Keyer](CW-Keyer) | Send CW with macros and speed control |
+| [Database Setup](Database) | Local (LiteDB) vs Cloud (MongoDB) storage |
 
 ## Equipment Setup
 
-- **[Radio Control](Radio-Control)** — Connect your transceiver (FlexRadio, TCI, or Hamlib)
-- **[Rotator Control](Rotator-Control)** — Set up antenna rotator integration
-- **[Antenna Genius](Antenna-Genius)** — Configure 4O3A Antenna Genius switching
-- **[PGXL Amplifier](PGXL-Amplifier)** — Monitor your Expert PGXL amplifier
+| Guide | Description |
+|-------|-------------|
+| [Radio Control](Radio-Control) | Connect your transceiver (FlexRadio, TCI, or Hamlib) |
+| [Rotator Control](Rotator-Control) | Antenna rotator integration |
+| [Antenna Genius](Antenna-Genius) | 4O3A Antenna Genius switching |
+| [PGXL Amplifier](PGXL-Amplifier) | Elecraft PGXL amplifier monitoring |
 
 ## Reference
 
-- **[Settings](Settings)** — All configuration options explained
-- **[ADIF Import/Export](ADIF-Import-Export)** — Importing and exporting log data
-- **[Space Weather & Data](Space-Weather-and-Data)** — Propagation indices, contests, DXpeditions, and POTA
-
-## For Developers
-
-- **[Architecture](Architecture)** — Technical overview of the codebase
-- **[API Reference](API-Reference)** — REST and SignalR API documentation
-- **[Building from Source](Building-from-Source)** — Development environment setup
+| Page | Description |
+|------|-------------|
+| [Settings](Settings) | All configuration options |
+| [ADIF Import/Export](ADIF-Import-Export) | Importing and exporting log data |
+| [Architecture](Architecture) | Technical overview of the codebase |
+| [API Reference](API-Reference) | REST and SignalR API docs |
+| [Building from Source](Building-from-Source) | Development environment setup |

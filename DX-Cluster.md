@@ -2,6 +2,8 @@
 
 The DX Cluster panel gives you a live feed of DX spots from around the world. See what's being worked, click a spot to tune your radio and start logging.
 
+![DX Cluster](images/dx-cluster.png)
+
 ---
 
 ## Connecting to a Cluster

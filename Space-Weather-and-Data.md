@@ -2,6 +2,8 @@
 
 Log4YM provides real-time propagation data and external information feeds to help you make the most of band conditions.
 
+![Propagation Heatmap](images/propagation.png)
+
 ---
 
 ## Space Weather

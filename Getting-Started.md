@@ -1,71 +1,78 @@
 # Getting Started
 
-## What You Need
-
-- **MongoDB** (version 7 or newer) — Log4YM uses MongoDB to store your QSOs, settings, and layouts.
-  [Download MongoDB Community Edition](https://www.mongodb.com/try/download/community) or use a free [MongoDB Atlas](https://www.mongodb.com/atlas) cloud instance.
-
-That's it! The desktop app includes everything else.
-
----
-
 ## Download & Install
 
-Grab the latest release for your platform from the [Releases page](https://github.com/brianbruff/Log4YM/releases/latest):
+Grab the latest release from the [Releases page](https://github.com/brianbruff/Log4YM/releases/latest):
 
 | Platform | File | Notes |
 |----------|------|-------|
-| **Windows** | `.exe` installer | 64-bit (most PCs) or 32-bit available |
-| **macOS** | `.dmg` disk image | Apple Silicon (M1/M2/M3/M4) |
+| **Windows** | `.exe` installer | 64-bit |
+| **macOS** | `.dmg` disk image | Apple Silicon (M1/M2/M3/M4) and Intel builds available |
 | **Linux** | `.AppImage` or `.deb` | Ubuntu, Debian, and others |
 
 The desktop app bundles the backend server — it starts automatically when you launch Log4YM.
 
-> **Tip:** You can also run Log4YM with Docker for a fully containerized setup. See [Building from Source](Building-from-Source) for details.
+> **Docker:** You can also run Log4YM with Docker. See [Building from Source](Building-from-Source) for details.
 
 ---
 
-## First Launch — Setup Wizard
+## macOS Installation
 
-When you open Log4YM for the first time, a setup wizard walks you through two steps:
+macOS builds are not signed with an Apple Developer certificate. Remove the quarantine attribute before running:
 
-### Step 1: Connect to MongoDB
+```bash
+xattr -cr /Applications/Log4YM.app
+```
 
-Enter your MongoDB connection details:
+If you still get a security warning, go to **System Preferences > Security & Privacy** and click **Open Anyway**.
 
-- **Connection String** — `mongodb://localhost:27017` for a local install
-- **Database Name** — `Log4YM` (the default)
+---
 
-Click **Test Connection** to verify everything works before continuing.
+## First Launch
 
-### Step 2: Set Up Your Station
+### 1. Choose Your Database
+
+Log4YM supports two storage options:
+
+| Option | Best For | Description |
+|--------|----------|-------------|
+| **Local (LiteDB)** | Single-machine use | Zero setup — data stored in a local file |
+| **Cloud (MongoDB)** | Multi-device sync | Sync logs, settings, and layouts across all your machines |
+
+You can switch between providers at any time in **Settings > Database**.
+
+![Database Settings](images/settings-database.png)
+
+**Using MongoDB Atlas (free cloud tier):**
+
+1. Go to [mongodb.com/atlas](https://www.mongodb.com/atlas) and create a free account
+2. Create a free **M0** cluster
+3. Set up a database user and whitelist your IP (or `0.0.0.0/0` for anywhere)
+4. Copy the connection string into Log4YM
+5. Click **Test Connection**, then **Save & Reconnect**
+
+See [Database Setup](Database) for detailed instructions.
+
+### 2. Set Up Your Station
 
 ![Settings — Station](images/settings.png)
 
-Fill in your station details:
+Fill in your station details in **Settings > Station**:
 
 - **Callsign** — Your amateur radio callsign (required)
 - **Operator Name** — Your name
-- **Grid Square** — Your Maidenhead locator (4 or 6 characters). Latitude and longitude are calculated automatically.
+- **Grid Square** — Maidenhead locator (4 or 6 characters). Coordinates are calculated automatically.
 - **City** and **Country** — Your location
 
 ---
 
 ## Next Steps
 
-Once the setup wizard is complete, you'll see the main Log4YM interface:
+Once setup is complete, you'll see the main interface:
 
 ![Main Interface](images/main-interface.png)
 
-Here's what to do next:
-
-1. **Explore the interface** — Panels can be dragged, resized, and rearranged. See [The Interface](User-Interface) to learn more.
+1. **Explore the interface** — Panels can be dragged, resized, and rearranged. See [The Interface](User-Interface).
 2. **Connect a DX Cluster** — Start receiving live spots. See [DX Cluster](DX-Cluster).
 3. **Log your first QSO** — Type a callsign in the Log Entry panel. See [Logging QSOs](QSO-Logging).
-4. **Connect your radio** — Set up CAT control for automatic frequency and mode tracking. See [Radio Control](Radio-Control).
-
----
-
-## Checking for Updates
-
-Log4YM checks for updates silently on startup. When a new version is available, you'll see a notification with a link to download it. You can also check manually via **Help > Check for Updates**.
+4. **Connect your radio** — Set up CAT control for automatic frequency tracking. See [Radio Control](Radio-Control).

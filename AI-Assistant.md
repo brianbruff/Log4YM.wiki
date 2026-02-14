@@ -2,6 +2,8 @@
 
 Log4YM includes an AI-powered assistant that helps you have better QSOs. It generates conversation starters ("talk points") based on the station you're working and supports follow-up chat.
 
+![Chat AI](images/chat-ai.png)
+
 ---
 
 ## What It Does

@@ -54,12 +54,19 @@ See [Rotator Control](Rotator-Control) for setup details.
 
 ## Database
 
+![Database Settings](images/settings-database.png)
+
 | Setting | Default | Description |
 |---------|---------|-------------|
-| **Connection String** | `mongodb://localhost:27017` | Your MongoDB URI |
-| **Database Name** | `Log4YM` | Which database to use |
+| **Provider** | Local | **Local** (LiteDB file) or **Cloud** (MongoDB) |
+| **Connection String** | — | MongoDB URI (Cloud mode only) |
+| **Database Name** | `Log4YM` | Which database to use (Cloud mode only) |
 
-Click **Test Connection** to verify connectivity.
+Choose **Local** for zero-setup single-machine use, or **Cloud** to sync across devices via MongoDB.
+
+Click **Test Connection** to verify connectivity, then **Save & Reconnect** to apply changes.
+
+See [Database Setup](Database) for detailed instructions including MongoDB Atlas setup.
 
 ---
 
