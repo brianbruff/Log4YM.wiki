@@ -23,6 +23,7 @@
 - [Rotator Control](Rotator-Control)
 - [Antenna Genius](Antenna-Genius)
 - [PGXL Amplifier](PGXL-Amplifier)
+- [Tuner Genius](Tuner-Genius)
 
 **Reference**
 - [Settings](Settings)
