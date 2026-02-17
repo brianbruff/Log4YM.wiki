@@ -14,7 +14,9 @@ The Tuner Genius XL is **automatically discovered** on your local network via UD
 
 ## The Panel
 
-![Tuner Genius widget in Log4YM](https://raw.githubusercontent.com/brianbruff/Log4YM/feature/tuner-genius-widget/docs/screenshots/tuner-genius-widget.png)
+Tuner Genius widget in Log4YM 
+<img width="982" height="264" alt="image" src="https://github.com/user-attachments/assets/d3f822d2-3189-4dd0-9e61-c88f758775aa" />
+
 
 ### Header
 
