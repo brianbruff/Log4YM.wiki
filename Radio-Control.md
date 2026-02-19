@@ -8,11 +8,11 @@ Log4YM can connect to your transceiver for automatic frequency and mode tracking
 ---
 
 
-## TCI (Expert Electronics)
+## TCI 
 
 ### Supported Radios
 
-Any radio with TCI support: SunSDR2 DX, SunSDR2 PRO, MB1, and other Expert Electronics SDRs.
+Any radio with TCI support: SunSDR, other Expert Electronics SDRs, Anan, Hermes Lite 2 etc
 
 ### How to Connect
 
