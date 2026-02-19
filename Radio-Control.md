@@ -37,7 +37,8 @@ Hamlib supports over 300 radio models through serial ports or network connection
 **For serial connections** — Choose your COM port, baud rate, and serial parameters.
 
 **For network connections** — Enter the `rigctld` hostname and port (default `localhost:4532`).
-Flex Radio should use 'Flex Radio Stable 6xxxxx' and use the network port (Not COM!)
+
+**Flex Radio** should use 'Flex Radio Stable 6xxxxx' and use the network port (Not COM!)
 
 Log4YM includes native Hamlib libraries for Windows, macOS, and Linux, so you don't need to install anything separately.
 
