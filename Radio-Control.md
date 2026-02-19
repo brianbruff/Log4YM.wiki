@@ -2,30 +2,11 @@
 
 Log4YM can connect to your transceiver for automatic frequency and mode tracking. Three connection methods are supported:
 
-- **FlexRadio SmartLink** — Network discovery for FlexRadio SDRs
 - **TCI** — For Expert Electronics radios (SunSDR2, MB1, etc.)
 - **Hamlib** — Universal support for 300+ radio models via serial or network
 
 ---
 
-## FlexRadio
-
-### Supported Models
-
-FLEX-5100, 5200, 6400, 6400M, 6600, 6600M, 6700, 8400, 8600
-
-### How to Connect
-
-1. Open the **Rig Control** panel
-2. FlexRadio automatically discovers radios on your network
-3. Click **Connect** next to the radio you want to use
-4. Select which **slice** (A, B, C, D) to monitor for frequency tracking
-
-### SmartUnlink Panel
-
-If you have multiple FlexRadio units, the **SmartUnlink** panel lets you manage them — enable/disable radios, see IP addresses, and switch between units.
-
----
 
 ## TCI (Expert Electronics)
 
@@ -56,6 +37,7 @@ Hamlib supports over 300 radio models through serial ports or network connection
 **For serial connections** — Choose your COM port, baud rate, and serial parameters.
 
 **For network connections** — Enter the `rigctld` hostname and port (default `localhost:4532`).
+Flex Radio should use 'Flex Radio Stable 6xxxxx' and use the network port (Not COM!)
 
 Log4YM includes native Hamlib libraries for Windows, macOS, and Linux, so you don't need to install anything separately.
 
