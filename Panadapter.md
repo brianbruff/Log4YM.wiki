@@ -4,6 +4,8 @@
 
 The Panadapter panel displays a real-time spectrum and waterfall from any application that supports the **N1MM+ Spectrum Display** UDP protocol. See your band activity at a glance and click to tune your radio.
 
+![Panadapter showing spectrum and waterfall on 40m](images/panadapter.jpg)
+
 ---
 
 ## What You Get
