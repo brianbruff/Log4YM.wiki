@@ -61,6 +61,7 @@ Log4YM comes with **18+ panels** you can add to your workspace:
 | **Antenna Genius** | 4O3A antenna switch monitoring and control |
 | **PGXL Amplifier** | Expert PGXL amplifier meters and status |
 | **SmartUnlink** | FlexRadio multi-radio management |
+| **Panadapter** | N1MM+ spectrum and waterfall display with click-to-tune ([details](Panadapter)) |
 
 ### Information
 | Panel | What It Does |

@@ -17,6 +17,7 @@
 - [QRZ Integration](QRZ-Integration)
 - [AI Assistant](AI-Assistant)
 - [CW Keyer](CW-Keyer)
+- [Panadapter](Panadapter)
 
 **Equipment**
 - [Radio Control](Radio-Control)

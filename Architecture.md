@@ -24,6 +24,7 @@ Log4YM is a modern web application with a **.NET 10 backend**, **React frontend*
 │  │          .NET 10 Backend Server                │  │
 │  │  QSO · QRZ · DX Cluster · AI · FlexRadio     │  │
 │  │  TCI · Hamlib · Rotator · AntennaGenius · PGXL│  │
+│  │  Spectrum (N1MM+ UDP)                        │  │
 │  └───────────────────────┼───────────────────────┘  │
 └──────────────────────────┼──────────────────────────┘
                            │

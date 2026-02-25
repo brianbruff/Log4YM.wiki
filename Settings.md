@@ -116,6 +116,20 @@ See [AI Assistant](AI-Assistant) for setup details.
 
 ---
 
+## Spectrum Display
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| **Enable Spectrum Listener** | Off | Start/stop the N1MM+ Spectrum Display UDP listener |
+| **UDP Listen Port** | `13064` | Port to receive spectrum data on |
+| **Accept from IP** | _(blank)_ | Only accept packets from this IP address. Leave blank to accept from any host. |
+
+> **Experimental feature.** Tested with Thetis (ANAN / Hermes Lite 2). Other N1MM+ compatible sources (FlexRadio, Icom, SDRPlay, CW Skimmer, etc.) should work but are untested.
+
+See [Panadapter](Panadapter) for setup instructions and usage details.
+
+---
+
 ## About
 
 Shows the current version, license information, and links.

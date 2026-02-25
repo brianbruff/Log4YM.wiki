@@ -23,6 +23,7 @@ Log4YM is a next-generation amateur radio logging application for Windows, macOS
 - **CW Keyer** — Built-in Morse code keyer with macros and speed control
 - **Satellite tracking** — Real-time amateur radio satellite positions on the map
 - **Propagation data** — 24-hour band condition forecasts and solar imagery
+- **N1MM+ Panadapter** — Real-time spectrum and waterfall display with click-to-tune
 - **ADIF support** — Full import/export with duplicate detection
 
 ---
@@ -49,6 +50,7 @@ New to Log4YM? Start here:
 | [QRZ Integration](QRZ-Integration) | Callsign lookups and logbook sync |
 | [AI Assistant](AI-Assistant) | AI-powered talk points during QSOs |
 | [CW Keyer](CW-Keyer) | Send CW with macros and speed control |
+| [Panadapter](Panadapter) | N1MM+ spectrum and waterfall display with click-to-tune |
 | [Database Setup](Database) | Local (LiteDB) vs Cloud (MongoDB) storage |
 
 ## Equipment Setup
