@@ -4,7 +4,7 @@
 
 Log4YM is a next-generation amateur radio logging application for Windows, macOS, and Linux. Drag-and-drop panels, real-time DX cluster, interactive maps, AI-powered talk points, and cloud sync bring your shack into the modern era.
 
-<img width="3438" height="1409" alt="image" src="https://github.com/user-attachments/assets/3ce6f89e-d7a0-4d9d-8a7e-953289da2a6e" />
+<img alt="image" src="https://github.com/user-attachments/assets/3ce6f89e-d7a0-4d9d-8a7e-953289da2a6e" />
 
 
 
